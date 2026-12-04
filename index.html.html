@@ -1,0 +1,1772 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Мысли в тумане</title>
+
+  <!-- Иконка и настройки для добавления на главный экран телефона (PWA / Web App) -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Мысли" />
+  <meta name="theme-color" content="#dfe3e8" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3CradialGradient id='bg' cx='50%25' cy='45%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%23f2f3f5'/%3E%3Cstop offset='65%25' stop-color='%23dfe2e7'/%3E%3Cstop offset='100%25' stop-color='%23c9ced6'/%3E%3C/radialGradient%3E%3CradialGradient id='body' cx='38%25' cy='32%25' r='68%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='75%25' stop-color='%23f4f5f7'/%3E%3Cstop offset='100%25' stop-color='%23e1e4ea'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='116' fill='url(%23bg)'/%3E%3Ccircle cx='145' cy='150' r='85' fill='%23ffffff' opacity='0.35'/%3E%3Ccircle cx='380' cy='370' r='105' fill='%23ffffff' opacity='0.3'/%3E%3Cpath d='M168 242 C112 206, 92 246, 126 274 C104 288, 124 316, 166 292 Z' fill='%23ffffff' fill-opacity='0.85' stroke='%23d5dae2' stroke-width='3'/%3E%3Cpath d='M344 242 C400 206, 420 246, 386 274 C408 288, 388 316, 346 292 Z' fill='%23ffffff' fill-opacity='0.85' stroke='%23d5dae2' stroke-width='3'/%3E%3Cpath d='M226 338 L222 368 C222 374, 210 374, 208 370' fill='none' stroke='%238b93a1' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M286 338 L290 368 C290 374, 302 374, 304 370' fill='none' stroke='%238b93a1' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='256' cy='258' r='88' fill='url(%23body)'/%3E%3Cpath d='M222 252 Q231 242 240 252' fill='none' stroke='%235c6472' stroke-width='5.5' stroke-linecap='round'/%3E%3Cpath d='M272 252 Q281 242 290 252' fill='none' stroke='%235c6472' stroke-width='5.5' stroke-linecap='round'/%3E%3Cellipse cx='212' cy='268' rx='10' ry='6' fill='%23f3b8c2' opacity='0.55'/%3E%3Cellipse cx='300' cy='268' rx='10' ry='6' fill='%23f3b8c2' opacity='0.55'/%3E%3Cpath d='M248 270 Q256 277 264 270' fill='none' stroke='%236f7785' stroke-width='4.5' stroke-linecap='round'/%3E%3Ctext x='334' y='176' font-family='sans-serif' font-weight='600' font-size='24' fill='%238c94a3' opacity='0.75'%3Ez%3C/text%3E%3Ctext x='354' y='152' font-family='sans-serif' font-weight='600' font-size='32' fill='%238c94a3' opacity='0.55'%3EZ%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3CradialGradient id='bg' cx='50%25' cy='45%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%23f2f3f5'/%3E%3Cstop offset='65%25' stop-color='%23dfe2e7'/%3E%3Cstop offset='100%25' stop-color='%23c9ced6'/%3E%3C/radialGradient%3E%3CradialGradient id='body' cx='38%25' cy='32%25' r='68%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='75%25' stop-color='%23f4f5f7'/%3E%3Cstop offset='100%25' stop-color='%23e1e4ea'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='512' height='512' fill='url(%23bg)'/%3E%3Ccircle cx='145' cy='150' r='85' fill='%23ffffff' opacity='0.35'/%3E%3Ccircle cx='380' cy='370' r='105' fill='%23ffffff' opacity='0.3'/%3E%3Cpath d='M168 242 C112 206, 92 246, 126 274 C104 288, 124 316, 166 292 Z' fill='%23ffffff' fill-opacity='0.85' stroke='%23d5dae2' stroke-width='3'/%3E%3Cpath d='M344 242 C400 206, 420 246, 386 274 C408 288, 388 316, 346 292 Z' fill='%23ffffff' fill-opacity='0.85' stroke='%23d5dae2' stroke-width='3'/%3E%3Cpath d='M226 338 L222 368 C222 374, 210 374, 208 370' fill='none' stroke='%238b93a1' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M286 338 L290 368 C290 374, 302 374, 304 370' fill='none' stroke='%238b93a1' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='256' cy='258' r='88' fill='url(%23body)'/%3E%3Cpath d='M222 252 Q231 242 240 252' fill='none' stroke='%235c6472' stroke-width='5.5' stroke-linecap='round'/%3E%3Cpath d='M272 252 Q281 242 290 252' fill='none' stroke='%235c6472' stroke-width='5.5' stroke-linecap='round'/%3E%3Cellipse cx='212' cy='268' rx='10' ry='6' fill='%23f3b8c2' opacity='0.55'/%3E%3Cellipse cx='300' cy='268' rx='10' ry='6' fill='%23f3b8c2' opacity='0.55'/%3E%3Cpath d='M248 270 Q256 277 264 270' fill='none' stroke='%236f7785' stroke-width='4.5' stroke-linecap='round'/%3E%3Ctext x='334' y='176' font-family='sans-serif' font-weight='600' font-size='24' fill='%238c94a3' opacity='0.75'%3Ez%3C/text%3E%3Ctext x='354' y='152' font-family='sans-serif' font-weight='600' font-size='32' fill='%238c94a3' opacity='0.55'%3EZ%3C/text%3E%3C/svg%3E" />
+
+  <style>
+    :root {
+      --bg-base: #dfe3e8;
+      --bg-grad-1: #edf0f4;
+      --bg-grad-2: #d3d8e0;
+      --mist-color: 255, 255, 255;
+      --text-main: #3e4552;
+      --text-muted: #7b8494;
+      --glass-bg: rgba(255, 255, 255, 0.58);
+      --glass-border: rgba(255, 255, 255, 0.75);
+      --accent: #5e687a;
+      --accent-soft: rgba(94, 104, 122, 0.12);
+    }
+
+    body[data-theme="golden"] {
+      --bg-base: #ece3d2;
+      --bg-grad-1: #f7f1e3;
+      --bg-grad-2: #dfd1b8;
+      --mist-color: 255, 249, 235;
+      --text-main: #4f4436;
+      --text-muted: #8c7d68;
+      --glass-bg: rgba(255, 251, 242, 0.62);
+      --glass-border: rgba(255, 252, 245, 0.8);
+      --accent: #856d4d;
+      --accent-soft: rgba(133, 109, 77, 0.14);
+    }
+
+    body[data-theme="pink"] {
+      --bg-base: #ecdfe4;
+      --bg-grad-1: #f7eef2;
+      --bg-grad-2: #dfd0d7;
+      --mist-color: 255, 245, 249;
+      --text-main: #4f3e46;
+      --text-muted: #8e7782;
+      --glass-bg: rgba(255, 248, 251, 0.62);
+      --glass-border: rgba(255, 250, 252, 0.8);
+      --accent: #8a6475;
+      --accent-soft: rgba(138, 100, 117, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    /* Жёсткая фиксация экрана без скролла и сдвига при вызове клавиатуры на iOS */
+    html, body {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+      touch-action: manipulation;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 50% 35%, var(--bg-grad-1) 0%, var(--bg-base) 55%, var(--bg-grad-2) 100%);
+      color: var(--text-main);
+      transition: background 0.8s ease, color 0.5s ease;
+    }
+
+    #mistCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      z-index: 1;
+    }
+
+    /* Нативный DOM-слой для системных эмодзи (Apple Color Emoji поверх Canvas) */
+    #emojiOverlay {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .creature-emoji {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 44px;
+      height: 44px;
+      margin-left: -22px;
+      margin-top: -22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 27px;
+      line-height: 1;
+      font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+      will-change: transform;
+      pointer-events: none;
+    }
+
+    /* Верхняя минималистичная панель с увеличенным отступом от верхнего края */
+    .top-bar {
+      position: fixed;
+      top: max(26px, calc(env(safe-area-inset-top) + 16px));
+      left: max(18px, env(safe-area-inset-left));
+      right: max(18px, env(safe-area-inset-right));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    .spaces-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+      flex-wrap: wrap;
+      max-width: calc(100% - 60px);
+    }
+
+    .pill-btn {
+      height: 38px;
+      min-width: 38px;
+      padding: 0 13px;
+      border-radius: 19px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    }
+
+    .pill-btn:hover {
+      transform: translateY(-1px);
+      color: var(--text-main);
+    }
+
+    .pill-btn.active {
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--text-main);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+      transform: scale(1.04);
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border-radius: 50%;
+      pointer-events: auto;
+    }
+
+    /* Нижняя центральная кнопка добавления мысли */
+    .bottom-add-wrap {
+      position: fixed;
+      bottom: max(28px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      pointer-events: auto;
+    }
+
+    .fab-add {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07), inset 0 1px 2px rgba(255, 255, 255, 0.9);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease, box-shadow 0.3s ease;
+      animation: fabFloat 5s ease-in-out infinite;
+    }
+
+    .fab-add:hover {
+      transform: scale(1.08);
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.1);
+    }
+
+    .fab-add:active {
+      transform: scale(0.94);
+    }
+
+    @keyframes fabFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    /* Подсказка на пустом экране */
+    .empty-hint {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 15px;
+      letter-spacing: 0.02em;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.6s ease;
+      max-width: 260px;
+      line-height: 1.5;
+      z-index: 5;
+    }
+
+    .empty-hint.visible {
+      opacity: 0.75;
+    }
+
+    /* Модальные окна */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(40, 45, 55, 0.18);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 380px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(30, 35, 45, 0.14);
+      transform: translateY(14px) scale(0.97);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      color: #383f4c;
+    }
+
+    .modal-backdrop.open .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 600;
+      color: #2f3542;
+    }
+
+    .close-x {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(0, 0, 0, 0.05);
+      color: #6c7586;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .close-x:hover {
+      background: rgba(0, 0, 0, 0.1);
+    }
+
+    /* Блок выбора любого системного смайлика (font-size >= 16px против автозума iOS) */
+    .custom-emoji-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 8px 12px;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.035);
+    }
+
+    .custom-emoji-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: #5b6373;
+    }
+
+    .custom-emoji-input {
+      width: 58px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(0, 0, 0, 0.1);
+      background: #ffffff;
+      text-align: center;
+      font-size: 22px;
+      font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+      outline: none;
+      user-select: text;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .custom-emoji-input:focus {
+      border-color: #687387;
+      box-shadow: 0 0 0 3px rgba(104, 115, 135, 0.15);
+    }
+
+    /* Сетка готовых эмодзи */
+    .emoji-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .emoji-option {
+      aspect-ratio: 1;
+      border-radius: 14px;
+      border: 1.5px solid transparent;
+      background: rgba(0, 0, 0, 0.035);
+      font-size: 22px;
+      font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .emoji-option:hover {
+      background: rgba(255, 255, 255, 0.92);
+      transform: scale(1.06);
+    }
+
+    .emoji-option.selected {
+      background: #ffffff;
+      border-color: #7b8598;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transform: scale(1.08);
+    }
+
+    /* font-size: 16px обязателен, чтобы iOS Safari/WebView не зумил страницу при фокусе */
+    .thought-textarea {
+      width: 100%;
+      min-height: 102px;
+      border-radius: 18px;
+      border: 1.5px solid rgba(0, 0, 0, 0.08);
+      background: rgba(255, 255, 255, 0.8);
+      padding: 14px 16px;
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 1.45;
+      color: #2f3542;
+      resize: none;
+      outline: none;
+      margin-bottom: 16px;
+      user-select: text;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .thought-textarea:focus {
+      border-color: #8c96a8;
+      background: #ffffff;
+    }
+
+    .primary-btn {
+      width: 100%;
+      height: 46px;
+      border-radius: 16px;
+      border: none;
+      background: #4b5362;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s;
+    }
+
+    .primary-btn:hover {
+      background: #3d4452;
+    }
+
+    .primary-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Карточка просмотра мысли */
+    .view-emoji-badge {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      font-size: 34px;
+      font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+
+    .view-text {
+      font-size: 17px;
+      line-height: 1.55;
+      text-align: center;
+      color: #2c323d;
+      margin-bottom: 22px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      user-select: text;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .soft-btn {
+      flex: 1;
+      min-width: 90px;
+      height: 40px;
+      border-radius: 14px;
+      border: 1px solid rgba(0, 0, 0, 0.07);
+      background: rgba(255, 255, 255, 0.72);
+      color: #495160;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .soft-btn:hover {
+      background: #ffffff;
+    }
+
+    .soft-btn.danger {
+      color: #b85c65;
+    }
+
+    /* Настройки */
+    .setting-group {
+      margin-bottom: 20px;
+    }
+
+    .setting-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #6f7787;
+      margin-bottom: 10px;
+    }
+
+    .theme-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .theme-card {
+      padding: 10px 8px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(0, 0, 0, 0.07);
+      background: rgba(255, 255, 255, 0.62);
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .theme-card.active {
+      border-color: #5e687a;
+      background: #ffffff;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    }
+
+    .theme-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      margin: 0 auto 6px;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .theme-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: #495160;
+    }
+
+    .range-input {
+      width: 100%;
+      accent-color: #5e687a;
+      cursor: pointer;
+    }
+
+    .settings-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body data-theme="default">
+
+  <canvas id="mistCanvas"></canvas>
+  <!-- Нативный слой для системных смайликов -->
+  <div id="emojiOverlay" aria-hidden="true"></div>
+
+  <!-- Верхняя панель: слева пространства, справа шестерёнка -->
+  <div class="top-bar">
+    <div class="spaces-nav" id="spacesNav"></div>
+    <button class="pill-btn icon-btn" id="settingsBtn" title="Настройки" aria-label="Настройки">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Подсказка, если в пространстве пока нет мыслей -->
+  <div class="empty-hint" id="emptyHint">
+    Нажмите на «+» внизу, чтобы поселить в тумане важную мысль
+  </div>
+
+  <!-- Крупный плюсик по центру снизу -->
+  <div class="bottom-add-wrap">
+    <button class="fab-add" id="addThoughtBtn" title="Новая мысль" aria-label="Новая мысль">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Модальное окно создания / редактирования мысли -->
+  <div class="modal-backdrop" id="editModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title" id="editModalTitle">Новая мысль</div>
+        <button class="close-x" id="closeEditModal">&times;</button>
+      </div>
+
+      <!-- Поле для ввода любого системного смайлика с клавиатуры -->
+      <div class="custom-emoji-bar">
+        <span class="custom-emoji-label">Любой смайлик с клавиатуры:</span>
+        <input type="text" maxlength="4" class="custom-emoji-input" id="customEmojiInput" placeholder="✨" aria-label="Свой смайлик" />
+      </div>
+
+      <div class="emoji-grid" id="emojiGrid"></div>
+      <textarea class="thought-textarea" id="thoughtInput" placeholder="Что важно не забыть?.."></textarea>
+      <button class="primary-btn" id="saveThoughtBtn">Отпустить в туман</button>
+    </div>
+  </div>
+
+  <!-- Модальное окно просмотра мысли -->
+  <div class="modal-backdrop" id="viewModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">Мысль</div>
+        <button class="close-x" id="closeViewModal">&times;</button>
+      </div>
+      <div class="view-emoji-badge" id="viewEmoji">✨</div>
+      <div class="view-text" id="viewText"></div>
+      <div class="action-row">
+        <button class="soft-btn" id="playThoughtBtn">Поиграть</button>
+        <button class="soft-btn" id="editThoughtBtn">Изменить</button>
+        <button class="soft-btn danger" id="deleteThoughtBtn">Развеять</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно настроек -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">Настройки пространства</div>
+        <button class="close-x" id="closeSettingsModal">&times;</button>
+      </div>
+
+      <div class="setting-group">
+        <span class="setting-label">Оттенок дымки</span>
+        <div class="theme-selector" id="themeSelector">
+          <div class="theme-card active" data-theme-val="default">
+            <div class="theme-dot" style="background: radial-gradient(#f2f4f7, #cfd5de);"></div>
+            <div class="theme-name">Обычный</div>
+          </div>
+          <div class="theme-card" data-theme-val="golden">
+            <div class="theme-dot" style="background: radial-gradient(#faf3e3, #decba8);"></div>
+            <div class="theme-name">Золотистый</div>
+          </div>
+          <div class="theme-card" data-theme-val="pink">
+            <div class="theme-dot" style="background: radial-gradient(#faf0f4, #dec8d2);"></div>
+            <div class="theme-name">Нежно-розовый</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <span class="setting-label">Плотность тумана</span>
+        <input type="range" class="range-input" id="mistDensityRange" min="0.2" max="1" step="0.05" value="0.65" />
+      </div>
+
+      <div class="setting-group">
+        <span class="setting-label">Действия в тумане</span>
+        <div class="settings-actions">
+          <button class="soft-btn" id="allWalkBtn">Погулять всем</button>
+          <button class="soft-btn" id="allGreetBtn">Поздороваться</button>
+        </div>
+      </div>
+
+      <button class="soft-btn danger" id="deleteSpaceBtn" style="width: 100%; margin-top: 6px; display: none;">
+        Удалить текущее пространство
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'misty_thoughts_v6';
+      const PRESET_EMOJIS = [
+        '🌿', '✨', '☁️', '🕯️', '🌊', '🌙',
+        '🍃', '🫧', '🕊️', '🌻', '💎', '🧭',
+        '📖', '🎯', '💡', '🍵', '🌸', '⭐'
+      ];
+
+      // Извлечение первого полноценного эмодзи (включая составные ZWJ-смайлы и флаги)
+      function extractFirstEmoji(str) {
+        if (!str) return '';
+        const trimmed = str.trim();
+        if (!trimmed) return '';
+        if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+          const segmenter = new Intl.Segmenter('ru', { granularity: 'grapheme' });
+          const first = segmenter.segment(trimmed)[Symbol.iterator]().next().value;
+          return first ? first.segment : '';
+        }
+        return Array.from(trimmed)[0] || '';
+      }
+
+      // Принудительный сброс фокуса и скролла после закрытия клавиатуры на iOS
+      function resetViewportScale() {
+        if (document.activeElement && typeof document.activeElement.blur === 'function') {
+          document.activeElement.blur();
+        }
+        window.scrollTo(0, 0);
+        setTimeout(() => window.scrollTo(0, 0), 60);
+      }
+
+      // Состояние приложения
+      let state = loadState();
+      let editingThoughtId = null;
+      let viewingThoughtId = null;
+      let selectedIcon = PRESET_EMOJIS[0];
+
+      // Живые сущности на холсте и их нативные DOM-смайлики
+      let creatures = [];
+      let mistClouds = [];
+      let particles = [];
+      let zzzParticles = [];
+
+      // Перетаскивание
+      let dragCreature = null;
+      let dragOffsetX = 0;
+      let dragOffsetY = 0;
+      let pointerDownPos = null;
+      let wasDragged = false;
+
+      const canvas = document.getElementById('mistCanvas');
+      const ctx = canvas.getContext('2d');
+      const emojiOverlay = document.getElementById('emojiOverlay');
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('misty_thoughts_v5') || localStorage.getItem('misty_thoughts_v3');
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.spaces) && parsed.spaces.length > 0) {
+              return parsed;
+            }
+          }
+        } catch (e) {}
+
+        return {
+          activeSpaceId: 'space_1',
+          mistDensity: 0.65,
+          spaces: [
+            {
+              id: 'space_1',
+              theme: 'default',
+              thoughts: [
+                {
+                  id: 't_welcome_1',
+                  icon: '☁️',
+                  text: 'Нажми на меня, чтобы прочитать мысль, или перетащи в другое место тумана.'
+                },
+                {
+                  id: 't_welcome_2',
+                  icon: '🌿',
+                  text: 'Главное — не спешить. Мысли живут здесь в своём спокойном ритме.'
+                }
+              ]
+            }
+          ]
+        };
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function getActiveSpace() {
+        let sp = state.spaces.find(s => s.id === state.activeSpaceId);
+        if (!sp) {
+          sp = state.spaces[0];
+          state.activeSpaceId = sp.id;
+        }
+        return sp;
+      }
+
+      // Инициализация размеров холста
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        creatures.forEach(c => {
+          c.x = Math.max(55, Math.min(width - 55, c.x));
+          c.y = Math.max(98, Math.min(height - 115, c.y));
+        });
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      // Облака тумана
+      function initMist() {
+        mistClouds = [];
+        for (let i = 0; i < 11; i++) {
+          mistClouds.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: 180 + Math.random() * 240,
+            vx: (Math.random() - 0.5) * 0.22,
+            vy: (Math.random() - 0.5) * 0.14,
+            alpha: 0.14 + Math.random() * 0.16,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+      }
+      initMist();
+
+      // Создание живого существа и его нативного DOM-смайлика
+      function createCreature(thought, index, total) {
+        const angle = (index / Math.max(1, total)) * Math.PI * 2 + Math.random() * 0.6;
+        const dist = Math.min(width, height) * (0.14 + Math.random() * 0.18);
+        const cx = width * 0.5 + Math.cos(angle) * dist;
+        const cy = height * 0.48 + Math.sin(angle) * dist;
+
+        const domEl = document.createElement('div');
+        domEl.className = 'creature-emoji';
+        domEl.textContent = thought.icon || '✨';
+        emojiOverlay.appendChild(domEl);
+
+        return {
+          id: thought.id,
+          icon: thought.icon || '✨',
+          text: thought.text,
+          domEl,
+          x: Math.max(70, Math.min(width - 70, cx)),
+          y: Math.max(105, Math.min(height - 125, cy)),
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.25,
+          radius: 31,
+          phase: Math.random() * Math.PI * 2,
+          // Состояния: float, walk, flutter, hop, sit, lie, sleep, greet
+          behavior: 'float',
+          behaviorTimer: 4.5 + Math.random() * 4.5,
+          actionProgress: 0,
+          facing: Math.random() < 0.5 ? -1 : 1,
+          walkTargetX: cx,
+          walkTargetY: cy,
+          hopVelocity: 0,
+          hopOffset: 0,
+          squashX: 1,
+          squashY: 1,
+          wingAngle: 0,
+          legPhase: 0,
+          partnerId: null,
+          zzzTimer: 0
+        };
+      }
+
+      function syncCreatures() {
+        const space = getActiveSpace();
+        const activeIds = new Set(space.thoughts.map(t => t.id));
+
+        creatures.forEach(c => {
+          if (!activeIds.has(c.id) && c.domEl) {
+            c.domEl.remove();
+          }
+        });
+
+        const existingMap = new Map(creatures.map(c => [c.id, c]));
+        creatures = space.thoughts.map((t, idx) => {
+          const prev = existingMap.get(t.id);
+          if (prev) {
+            prev.icon = t.icon || '✨';
+            prev.text = t.text;
+            if (prev.domEl.textContent !== prev.icon) {
+              prev.domEl.textContent = prev.icon;
+            }
+            return prev;
+          }
+          return createCreature(t, idx, space.thoughts.length);
+        });
+
+        const emptyHint = document.getElementById('emptyHint');
+        if (creatures.length === 0) {
+          emptyHint.classList.add('visible');
+        } else {
+          emptyHint.classList.remove('visible');
+        }
+      }
+
+      // Переключение поведения существа
+      function setBehavior(c, type, customDuration) {
+        c.behavior = type;
+        c.actionProgress = 0;
+        c.partnerId = null;
+
+        if (type === 'float') {
+          c.behaviorTimer = customDuration || (5 + Math.random() * 4.5);
+          c.hopOffset = 0;
+        } else if (type === 'walk') {
+          c.behaviorTimer = customDuration || (4.2 + Math.random() * 2.5);
+          const goRight = c.x < width * 0.5;
+          c.facing = goRight ? 1 : -1;
+          c.walkTargetX = goRight
+            ? Math.min(width - 70, c.x + 120 + Math.random() * 160)
+            : Math.max(70, c.x - 120 - Math.random() * 160);
+          c.walkTargetY = Math.max(105, Math.min(height - 130, c.y + (Math.random() - 0.5) * 60));
+        } else if (type === 'flutter') {
+          c.behaviorTimer = customDuration || (3.5 + Math.random() * 1.8);
+          c.vy = -0.7;
+        } else if (type === 'hop') {
+          c.behaviorTimer = customDuration || (3.0 + Math.random() * 1.2);
+          c.hopVelocity = -4.2;
+          c.squashX = 1.18;
+          c.squashY = 0.82;
+          spawnPuff(c.x, c.y + c.radius, 4);
+        } else if (type === 'sit') {
+          c.behaviorTimer = customDuration || (5.0 + Math.random() * 3.0);
+          c.squashX = 1.12;
+          c.squashY = 0.88;
+        } else if (type === 'lie') {
+          c.behaviorTimer = customDuration || (5.5 + Math.random() * 3.5);
+        } else if (type === 'sleep') {
+          c.behaviorTimer = customDuration || (6.0 + Math.random() * 3.5);
+          c.zzzTimer = 0.4;
+        }
+      }
+
+      function pickNextCalmBehavior(c) {
+        if (c.behavior !== 'float') {
+          if (c.behavior === 'flutter') {
+            setBehavior(c, 'hop', 2.4);
+            return;
+          }
+          setBehavior(c, 'float', 5.0 + Math.random() * 4.5);
+          return;
+        }
+
+        if (creatures.length >= 2 && Math.random() < 0.22) {
+          const neighbor = creatures.find(other =>
+            other.id !== c.id &&
+            other.behavior === 'float' &&
+            Math.hypot(other.x - c.x, other.y - c.y) < 230
+          );
+          if (neighbor) {
+            startGreeting(c, neighbor);
+            return;
+          }
+        }
+
+        const pool = ['walk', 'flutter', 'hop', 'sit', 'lie', 'sleep'];
+        const chosen = pool[Math.floor(Math.random() * pool.length)];
+        setBehavior(c, chosen);
+      }
+
+      function startGreeting(a, b) {
+        a.behavior = 'greet';
+        b.behavior = 'greet';
+        a.partnerId = b.id;
+        b.partnerId = a.id;
+        a.behaviorTimer = 4.5;
+        b.behaviorTimer = 4.5;
+        a.facing = b.x >= a.x ? 1 : -1;
+        b.facing = a.x >= b.x ? 1 : -1;
+      }
+
+      function spawnPuff(x, y, count = 5) {
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: x + (Math.random() - 0.5) * 20,
+            y: y + (Math.random() - 0.5) * 8,
+            vx: (Math.random() - 0.5) * 1.1,
+            vy: -0.3 - Math.random() * 0.7,
+            r: 4 + Math.random() * 6,
+            alpha: 0.55,
+            type: 'puff'
+          });
+        }
+      }
+
+      function spawnHeart(x, y) {
+        particles.push({
+          x,
+          y: y - 16,
+          vx: (Math.random() - 0.5) * 0.4,
+          vy: -0.75,
+          r: 12,
+          alpha: 0.95,
+          type: 'heart'
+        });
+      }
+
+      function spawnZzz(x, y) {
+        zzzParticles.push({
+          x: x + 16,
+          y: y - 22,
+          vx: 0.25 + Math.random() * 0.2,
+          vy: -0.55,
+          alpha: 0.85,
+          size: 11 + Math.random() * 5,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+
+      // Обновление физики и анимаций
+      let lastTime = performance.now();
+
+      function update(now) {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+
+        mistClouds.forEach(m => {
+          m.phase += dt * 0.25;
+          m.x += m.vx + Math.sin(m.phase) * 0.12;
+          m.y += m.vy + Math.cos(m.phase * 0.8) * 0.08;
+          if (m.x < -m.r) m.x = width + m.r;
+          if (m.x > width + m.r) m.x = -m.r;
+          if (m.y < -m.r) m.y = height + m.r;
+          if (m.y > height + m.r) m.y = -m.r;
+        });
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.alpha -= dt * 0.55;
+          if (p.type === 'puff') p.r += dt * 6;
+          if (p.alpha <= 0) particles.splice(i, 1);
+        }
+
+        for (let i = zzzParticles.length - 1; i >= 0; i--) {
+          const z = zzzParticles[i];
+          z.phase += dt * 3;
+          z.x += z.vx + Math.sin(z.phase) * 0.25;
+          z.y += z.vy;
+          z.alpha -= dt * 0.32;
+          if (z.alpha <= 0) zzzParticles.splice(i, 1);
+        }
+
+        creatures.forEach(c => {
+          c.phase += dt * 1.8;
+          c.squashX += (1 - c.squashX) * Math.min(1, dt * 8);
+          c.squashY += (1 - c.squashY) * Math.min(1, dt * 8);
+
+          if (dragCreature && dragCreature.id === c.id) {
+            c.vx = 0;
+            c.vy = 0;
+            c.hopOffset = 0;
+            return;
+          }
+
+          c.behaviorTimer -= dt;
+          if (c.behaviorTimer <= 0) {
+            pickNextCalmBehavior(c);
+          }
+
+          const marginX = 64;
+          const marginTop = 98;
+          const marginBottom = 115;
+
+          if (c.x < marginX) c.vx += (marginX - c.x) * 0.015;
+          if (c.x > width - marginX) c.vx -= (c.x - (width - marginX)) * 0.015;
+          if (c.y < marginTop) c.vy += (marginTop - c.y) * 0.015;
+          if (c.y > height - marginBottom) c.vy -= (c.y - (height - marginBottom)) * 0.015;
+
+          creatures.forEach(other => {
+            if (other.id === c.id) return;
+            if (c.behavior === 'greet' && c.partnerId === other.id) return;
+            const dx = c.x - other.x;
+            const dy = c.y - other.y;
+            const dist = Math.hypot(dx, dy);
+            const minDist = 86;
+            if (dist > 0 && dist < minDist) {
+              const push = (minDist - dist) * 0.008;
+              c.vx += (dx / dist) * push;
+              c.vy += (dy / dist) * push;
+            }
+          });
+
+          if (c.behavior === 'float') {
+            c.vx += Math.cos(c.phase * 0.6) * 0.006;
+            c.vy += Math.sin(c.phase * 0.8) * 0.006;
+            c.vx *= 0.96;
+            c.vy *= 0.96;
+            c.x += c.vx;
+            c.y += c.vy;
+            if (Math.abs(c.vx) > 0.08) c.facing = c.vx > 0 ? 1 : -1;
+          } else if (c.behavior === 'walk') {
+            c.legPhase += dt * 11;
+            const dx = c.walkTargetX - c.x;
+            const dy = c.walkTargetY - c.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist > 10) {
+              c.facing = dx >= 0 ? 1 : -1;
+              c.vx += (dx / dist) * 0.08;
+              c.vy += (dy / dist) * 0.05;
+              c.vx *= 0.92;
+              c.vy *= 0.92;
+              c.x += c.vx;
+              c.y += c.vy;
+            } else {
+              c.walkTargetX = c.facing > 0
+                ? Math.max(75, c.x - 140 - Math.random() * 120)
+                : Math.min(width - 75, c.x + 140 + Math.random() * 120);
+            }
+          } else if (c.behavior === 'flutter') {
+            c.wingAngle = Math.sin(c.phase * 9.5) * 0.65;
+            c.vy += Math.sin(c.phase * 4) * 0.035 - 0.012;
+            c.vx += Math.cos(c.phase * 1.4) * 0.025;
+            c.vx *= 0.95;
+            c.vy *= 0.94;
+            c.x += c.vx;
+            c.y += c.vy;
+            if (Math.abs(c.vx) > 0.06) c.facing = c.vx > 0 ? 1 : -1;
+          } else if (c.behavior === 'hop') {
+            c.hopVelocity += 15 * dt;
+            c.hopOffset += c.hopVelocity;
+            if (c.hopOffset >= 0) {
+              c.hopOffset = 0;
+              c.hopVelocity = -3.8;
+              c.squashX = 1.2;
+              c.squashY = 0.8;
+              spawnPuff(c.x, c.y + c.radius, 3);
+            }
+            c.x += c.facing * 0.45;
+          } else if (c.behavior === 'sit' || c.behavior === 'lie') {
+            c.vx *= 0.85;
+            c.vy *= 0.85;
+            c.x += c.vx;
+            c.y += c.vy;
+          } else if (c.behavior === 'sleep') {
+            c.vx *= 0.88;
+            c.vy *= 0.88;
+            c.x += c.vx;
+            c.y += c.vy;
+            c.zzzTimer -= dt;
+            if (c.zzzTimer <= 0) {
+              spawnZzz(c.x, c.y);
+              c.zzzTimer = 1.45;
+            }
+          } else if (c.behavior === 'greet') {
+            const partner = creatures.find(o => o.id === c.partnerId);
+            if (!partner) {
+              setBehavior(c, 'float');
+            } else {
+              const targetX = partner.x - c.facing * 64;
+              const targetY = partner.y;
+              c.vx += (targetX - c.x) * 0.025;
+              c.vy += (targetY - c.y) * 0.025;
+              c.vx *= 0.86;
+              c.vy *= 0.86;
+              c.x += c.vx;
+              c.y += c.vy;
+              c.facing = partner.x >= c.x ? 1 : -1;
+
+              if (Math.hypot(partner.x - c.x, partner.y - c.y) < 76 && Math.random() < 0.03 && c.id < partner.id) {
+                spawnHeart((c.x + partner.x) * 0.5, Math.min(c.y, partner.y) - 18);
+              }
+            }
+          }
+        });
+      }
+
+      // Отрисовка сцены + синхронизация нативных DOM-смайликов
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+
+        const density = parseFloat(state.mistDensity || 0.65);
+        const theme = getActiveSpace().theme || 'default';
+        let mistRGB = '255, 255, 255';
+        if (theme === 'golden') mistRGB = '255, 248, 232';
+        if (theme === 'pink') mistRGB = '255, 244, 248';
+
+        mistClouds.slice(0, 6).forEach(m => {
+          const g = ctx.createRadialGradient(m.x, m.y, m.r * 0.1, m.x, m.y, m.r);
+          g.addColorStop(0, `rgba(${mistRGB}, ${m.alpha * density})`);
+          g.addColorStop(1, `rgba(${mistRGB}, 0)`);
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        particles.forEach(p => {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          if (p.type === 'puff') {
+            ctx.fillStyle = `rgba(${mistRGB}, 0.9)`;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (p.type === 'heart') {
+            ctx.fillStyle = '#f5b8c6';
+            ctx.strokeStyle = '#b06d7d';
+            ctx.lineWidth = 1.4;
+            ctx.translate(p.x, p.y);
+            ctx.beginPath();
+            ctx.moveTo(0, 5);
+            ctx.bezierCurveTo(-7, 1, -6, -5, -2.5, -5);
+            ctx.bezierCurveTo(-0.8, -5, 0, -3.5, 0, -3.5);
+            ctx.bezierCurveTo(0, -3.5, 0.8, -5, 2.5, -5);
+            ctx.bezierCurveTo(6, -5, 7, 1, 0, 5);
+            ctx.fill();
+            ctx.stroke();
+          }
+          ctx.restore();
+        });
+
+        creatures.forEach(c => {
+          if (c.behavior === 'greet' && c.partnerId) {
+            const partner = creatures.find(o => o.id === c.partnerId);
+            if (partner && c.id < partner.id) {
+              const dist = Math.hypot(partner.x - c.x, partner.y - c.y);
+              if (dist < 95) {
+                const midX = (c.x + partner.x) * 0.5;
+                const midY = (c.y + partner.y) * 0.5 + 6 + Math.sin(c.phase * 6) * 2.5;
+                ctx.save();
+                ctx.strokeStyle = 'rgba(110, 118, 134, 0.65)';
+                ctx.lineWidth = 3.5;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(c.x + c.facing * 24, c.y + 4);
+                ctx.quadraticCurveTo(midX, midY + 4, midX, midY);
+                ctx.moveTo(partner.x + partner.facing * 24, partner.y + 4);
+                ctx.quadraticCurveTo(midX, midY + 4, midX, midY);
+                ctx.stroke();
+                ctx.restore();
+              }
+            }
+          }
+        });
+
+        creatures.forEach(c => drawCreature(c));
+
+        zzzParticles.forEach(z => {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, z.alpha);
+          ctx.font = `600 ${Math.round(z.size)}px -apple-system, sans-serif`;
+          ctx.fillStyle = '#7c8596';
+          ctx.fillText('z', z.x, z.y);
+          ctx.restore();
+        });
+
+        mistClouds.slice(6).forEach(m => {
+          const g = ctx.createRadialGradient(m.x, m.y, m.r * 0.05, m.x, m.y, m.r);
+          g.addColorStop(0, `rgba(${mistRGB}, ${m.alpha * density * 0.55})`);
+          g.addColorStop(1, `rgba(${mistRGB}, 0)`);
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+
+      function drawCreature(c) {
+        const floatBob = (c.behavior === 'float' || c.behavior === 'sleep')
+          ? Math.sin(c.phase) * 4.5
+          : 0;
+        const drawX = c.x;
+        const drawY = c.y + floatBob + c.hopOffset;
+        const r = c.radius;
+        const lieAngle = c.behavior === 'lie' ? c.facing * 0.36 : 0;
+        const lieOffsetY = c.behavior === 'lie' ? 6 : 0;
+
+        ctx.save();
+        ctx.translate(drawX, drawY);
+
+        const aura = ctx.createRadialGradient(0, 0, r * 0.4, 0, 0, r * 1.9);
+        aura.addColorStop(0, 'rgba(255, 255, 255, 0.72)');
+        aura.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        ctx.fillStyle = aura;
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 1.9, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (['walk', 'hop', 'sit', 'lie'].includes(c.behavior)) {
+          const shadowY = r + 10 - c.hopOffset;
+          const shadowScale = Math.max(0.45, 1 + c.hopOffset / 90);
+          ctx.fillStyle = 'rgba(90, 98, 114, 0.12)';
+          ctx.beginPath();
+          ctx.ellipse(0, shadowY, r * 0.75 * shadowScale, 5 * shadowScale, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        if (c.behavior === 'lie') {
+          ctx.rotate(lieAngle);
+          ctx.translate(0, lieOffsetY);
+        }
+
+        if (c.behavior === 'flutter') {
+          drawWings(c.wingAngle, r);
+        }
+
+        if (c.behavior === 'walk') {
+          drawWalkingLegs(c.legPhase, c.facing, r);
+        } else if (c.behavior === 'hop') {
+          drawHopLegs(r);
+        } else if (c.behavior === 'sit') {
+          drawSittingLegs(c.facing, r);
+        }
+
+        ctx.save();
+        ctx.scale(c.squashX, c.squashY);
+
+        const bodyGrad = ctx.createRadialGradient(-r * 0.3, -r * 0.35, r * 0.15, 0, 0, r);
+        bodyGrad.addColorStop(0, 'rgba(255, 255, 255, 0.98)');
+        bodyGrad.addColorStop(0.75, 'rgba(247, 248, 251, 0.92)');
+        bodyGrad.addColorStop(1, 'rgba(232, 236, 243, 0.88)');
+
+        ctx.fillStyle = bodyGrad;
+        ctx.shadowColor = 'rgba(70, 78, 94, 0.14)';
+        ctx.shadowBlur = 16;
+        ctx.shadowOffsetY = 6;
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.shadowColor = 'transparent';
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        drawFace(c, r);
+
+        ctx.restore();
+
+        if (c.behavior === 'lie') {
+          ctx.strokeStyle = 'rgba(115, 123, 138, 0.65)';
+          ctx.lineWidth = 3;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(c.facing * (r - 4), 10);
+          ctx.quadraticCurveTo(c.facing * (r + 8), 16, c.facing * (r - 2), 20);
+          ctx.stroke();
+        }
+
+        ctx.restore();
+
+        // Синхронизируем позицию нативного DOM-смайлика с телом существа
+        if (c.domEl) {
+          const emojiY = drawY + lieOffsetY - 3 * c.squashY;
+          c.domEl.style.transform = `translate3d(${drawX.toFixed(1)}px, ${emojiY.toFixed(1)}px, 0) rotate(${lieAngle.toFixed(3)}rad) scale(${c.squashX.toFixed(3)}, ${c.squashY.toFixed(3)})`;
+        }
+      }
+
+      function drawWings(angle, r) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.84)';
+        ctx.strokeStyle = 'rgba(205, 212, 224, 0.8)';
+        ctx.lineWidth = 1.4;
+
+        ctx.save();
+        ctx.translate(-r + 4, -2);
+        ctx.rotate(angle);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.bezierCurveTo(-22, -16, -28, 2, -14, 10);
+        ctx.bezierCurveTo(-22, 16, -12, 24, 0, 12);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.save();
+        ctx.translate(r - 4, -2);
+        ctx.rotate(-angle);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.bezierCurveTo(22, -16, 28, 2, 14, 10);
+        ctx.bezierCurveTo(22, 16, 12, 24, 0, 12);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.restore();
+      }
+
+      function drawWalkingLegs(phase, facing, r) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(105, 113, 128, 0.72)';
+        ctx.lineWidth = 3;
+        ctx.lineCap = 'round';
+
+        const swing1 = Math.sin(phase) * 7;
+        const swing2 = Math.sin(phase + Math.PI) * 7;
+
+        ctx.beginPath();
+        ctx.moveTo(-8, r - 3);
+        ctx.lineTo(-8 + swing1, r + 10);
+        ctx.lineTo(-8 + swing1 + facing * 4, r + 10);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(8, r - 3);
+        ctx.lineTo(8 + swing2, r + 10);
+        ctx.lineTo(8 + swing2 + facing * 4, r + 10);
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      function drawHopLegs(r) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(105, 113, 128, 0.72)';
+        ctx.lineWidth = 3;
+        ctx.lineCap = 'round';
+
+        ctx.beginPath();
+        ctx.moveTo(-9, r - 3);
+        ctx.lineTo(-11, r + 9);
+        ctx.lineTo(-15, r + 9);
+        ctx.moveTo(9, r - 3);
+        ctx.lineTo(11, r + 9);
+        ctx.lineTo(15, r + 9);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawSittingLegs(facing, r) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(105, 113, 128, 0.72)';
+        ctx.lineWidth = 3;
+        ctx.lineCap = 'round';
+
+        ctx.beginPath();
+        ctx.moveTo(-7, r - 3);
+        ctx.lineTo(-7 + facing * 12, r + 6);
+        ctx.moveTo(7, r - 3);
+        ctx.lineTo(7 + facing * 12, r + 6);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawFace(c, r) {
+        ctx.save();
+        const lookX = c.facing * 2.5;
+        const eyeY = 15;
+
+        ctx.strokeStyle = 'rgba(88, 96, 112, 0.78)';
+        ctx.fillStyle = 'rgba(88, 96, 112, 0.78)';
+        ctx.lineWidth = 1.7;
+        ctx.lineCap = 'round';
+
+        if (c.behavior === 'sleep' || c.behavior === 'lie') {
+          ctx.beginPath();
+          ctx.arc(-7 + lookX, eyeY, 2.6, 0.15 * Math.PI, 0.85 * Math.PI);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(7 + lookX, eyeY, 2.6, 0.15 * Math.PI, 0.85 * Math.PI);
+          ctx.stroke();
+        } else if (c.behavior === 'hop' || c.behavior === 'greet' || c.behavior === 'flutter') {
+          ctx.beginPath();
+          ctx.arc(-7 + lookX, eyeY + 1, 2.6, 1.15 * Math.PI, 1.85 * Math.PI);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(7 + lookX, eyeY + 1, 2.6, 1.15 * Math.PI, 1.85 * Math.PI);
+          ctx.stroke();
+        } else {
+          ctx.beginPath();
+          ctx.arc(-7 + lookX, eyeY, 1.8, 0, Math.PI * 2);
+          ctx.arc(7 + lookX, eyeY, 1.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.fillStyle = 'rgba(238, 165, 178, 0.42)';
+        ctx.beginPath();
+        ctx.ellipse(-11 + lookX, eyeY + 2.5, 3, 1.8, 0, 0, Math.PI * 2);
+        ctx.ellipse(11 + lookX, eyeY + 2.5, 3, 1.8, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      function loop(now) {
+        update(now);
+        draw();
+        requestAnimationFrame(loop);
+      }
+
+      function getPointerPos(e) {
+        if (e.touches && e.touches.length > 0) {
+          return { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        }
+        return { x: e.clientX, y: e.clientY };
+      }
+
+      function hitTestCreature(x, y) {
+        for (let i = creatures.length - 1; i >= 0; i--) {
+          const c = creatures[i];
+          if (Math.hypot(x - c.x, y - c.y) <= c.radius + 10) {
+            return c;
+          }
+        }
+        return null;
+      }
+
+      function onPointerDown(e) {
+        const pos = getPointerPos(e);
+        pointerDownPos = pos;
+        wasDragged = false;
+        const hit = hitTestCreature(pos.x, pos.y);
+        if (hit) {
+          dragCreature = hit;
+          dragOffsetX = pos.x - hit.x;
+          dragOffsetY = pos.y - hit.y;
+        }
+      }
+
+      function onPointerMove(e) {
+        if (!dragCreature) return;
+        const pos = getPointerPos(e);
+        if (pointerDownPos && Math.hypot(pos.x - pointerDownPos.x, pos.y - pointerDownPos.y) > 6) {
+          wasDragged = true;
+        }
+        dragCreature.x = Math.max(55, Math.min(width - 55, pos.x - dragOffsetX));
+        dragCreature.y = Math.max(98, Math.min(height - 115, pos.y - dragOffsetY));
+      }
+
+      function onPointerUp() {
+        if (dragCreature) {
+          if (!wasDragged) {
+            openViewModal(dragCreature.id);
+          } else {
+            setBehavior(dragCreature, 'hop', 2.0);
+          }
+          dragCreature = null;
+        }
+        pointerDownPos = null;
+      }
+
+      canvas.addEventListener('mousedown', onPointerDown);
+      window.addEventListener('mousemove', onPointerMove);
+      window.addEventListener('mouseup', onPointerUp);
+
+      canvas.addEventListener('touchstart', onPointerDown, { passive: true });
+      window.addEventListener('touchmove', onPointerMove, { passive: true });
+      window.addEventListener('touchend', onPointerUp);
+
+      function renderSpacesNav() {
+        const nav = document.getElementById('spacesNav');
+        nav.innerHTML = '';
+
+        state.spaces.forEach((sp, idx) => {
+          const btn = document.createElement('button');
+          btn.className = 'pill-btn' + (sp.id === state.activeSpaceId ? ' active' : '');
+          btn.textContent = String(idx + 1);
+          btn.title = `Пространство ${idx + 1}`;
+          btn.addEventListener('click', () => {
+            state.activeSpaceId = sp.id;
+            saveState();
+            applyTheme();
+            renderSpacesNav();
+            syncCreatures();
+          });
+          nav.appendChild(btn);
+        });
+
+        const addSpaceBtn = document.createElement('button');
+        addSpaceBtn.className = 'pill-btn';
+        addSpaceBtn.textContent = '+';
+        addSpaceBtn.title = 'Новое пространство';
+        addSpaceBtn.addEventListener('click', () => {
+          const newId = 'space_' + Date.now();
+          state.spaces.push({
+            id: newId,
+            theme: getActiveSpace().theme || 'default',
+            thoughts: []
+          });
+          state.activeSpaceId = newId;
+          saveState();
+          applyTheme();
+          renderSpacesNav();
+          syncCreatures();
+        });
+        nav.appendChild(addSpaceBtn);
+      }
+
+      function applyTheme() {
+        const space = getActiveSpace();
+        const theme = space.theme || 'default';
+        document.body.setAttribute('data-theme', theme);
+
+        document.querySelectorAll('.theme-card').forEach(card => {
+          card.classList.toggle('active', card.dataset.themeVal === theme);
+        });
+
+        const delSpaceBtn = document.getElementById('deleteSpaceBtn');
+        delSpaceBtn.style.display = state.spaces.length > 1 ? 'block' : 'none';
+      }
+
+      const customEmojiInput = document.getElementById('customEmojiInput');
+
+      function renderEmojiGrid() {
+        const grid = document.getElementById('emojiGrid');
+        grid.innerHTML = '';
+        PRESET_EMOJIS.forEach(emoji => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'emoji-option' + (emoji === selectedIcon ? ' selected' : '');
+          btn.textContent = emoji;
+          btn.addEventListener('click', () => {
+            selectedIcon = emoji;
+            customEmojiInput.value = '';
+            renderEmojiGrid();
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      // Ввод любого системного смайлика с клавиатуры
+      customEmojiInput.addEventListener('input', () => {
+        const picked = extractFirstEmoji(customEmojiInput.value);
+        if (picked) {
+          selectedIcon = picked;
+          customEmojiInput.value = picked;
+          renderEmojiGrid();
+        }
+      });
+
+      // Открытие / закрытие модальных окон
+      const editModal = document.getElementById('editModal');
+      const viewModal = document.getElementById('viewModal');
+      const settingsModal = document.getElementById('settingsModal');
+      const thoughtInput = document.getElementById('thoughtInput');
+
+      function closeAllModals() {
+        editModal.classList.remove('open');
+        viewModal.classList.remove('open');
+        settingsModal.classList.remove('open');
+        resetViewportScale();
+      }
+
+      function openCreateModal() {
+        editingThoughtId = null;
+        selectedIcon = PRESET_EMOJIS[Math.floor(Math.random() * PRESET_EMOJIS.length)];
+        customEmojiInput.value = '';
+        document.getElementById('editModalTitle').textContent = 'Новая мысль';
+        document.getElementById('saveThoughtBtn').textContent = 'Отпустить в туман';
+        thoughtInput.value = '';
+        renderEmojiGrid();
+        editModal.classList.add('open');
+      }
+
+      function openEditModal(thoughtId) {
+        const space = getActiveSpace();
+        const t = space.thoughts.find(item => item.id === thoughtId);
+        if (!t) return;
+        editingThoughtId = t.id;
+        selectedIcon = t.icon || '✨';
+        customEmojiInput.value = PRESET_EMOJIS.includes(selectedIcon) ? '' : selectedIcon;
+        document.getElementById('editModalTitle').textContent = 'Изменить мысль';
+        document.getElementById('saveThoughtBtn').textContent = 'Сохранить';
+        thoughtInput.value = t.text;
+        renderEmojiGrid();
+        viewModal.classList.remove('open');
+        editModal.classList.add('open');
+      }
+
+      function openViewModal(thoughtId) {
+        const space = getActiveSpace();
+        const t = space.thoughts.find(item => item.id === thoughtId);
+        if (!t) return;
+        viewingThoughtId = t.id;
+        document.getElementById('viewEmoji').textContent = t.icon || '✨';
+        document.getElementById('viewText').textContent = t.text;
+        viewModal.classList.add('open');
+      }
+
+      document.getElementById('addThoughtBtn').addEventListener('click', openCreateModal);
+      document.getElementById('closeEditModal').addEventListener('click', closeAllModals);
+      document.getElementById('closeViewModal').addEventListener('click', closeAllModals);
+
+      document.getElementById('settingsBtn').addEventListener('click', () => {
+        applyTheme();
+        document.getElementById('mistDensityRange').value = state.mistDensity || 0.65;
+        settingsModal.classList.add('open');
+      });
+      document.getElementById('closeSettingsModal').addEventListener('click', closeAllModals);
+
+      [editModal, viewModal, settingsModal].forEach(modal => {
+        modal.addEventListener('click', e => {
+          if (e.target === modal) closeAllModals();
+        });
+      });
+
+      document.getElementById('saveThoughtBtn').addEventListener('click', () => {
+        const text = thoughtInput.value.trim();
+        if (!text) {
+          thoughtInput.focus();
+          return;
+        }
+        const customPicked = extractFirstEmoji(customEmojiInput.value);
+        const finalEmoji = customPicked || selectedIcon || '✨';
+
+        const space = getActiveSpace();
+        if (editingThoughtId) {
+          const existing = space.thoughts.find(t => t.id === editingThoughtId);
+          if (existing) {
+            existing.icon = finalEmoji;
+            existing.text = text;
+          }
+        } else {
+          space.thoughts.push({
+            id: 't_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            icon: finalEmoji,
+            text
+          });
+        }
+        saveState();
+        syncCreatures();
+        closeAllModals();
+      });
+
+      document.getElementById('playThoughtBtn').addEventListener('click', () => {
+        const c = creatures.find(item => item.id === viewingThoughtId);
+        if (c) {
+          const funActions = ['flutter', 'hop', 'walk'];
+          const action = funActions[Math.floor(Math.random() * funActions.length)];
+          setBehavior(c, action, 4.0);
+        }
+        closeAllModals();
+      });
+
+      document.getElementById('editThoughtBtn').addEventListener('click', () => {
+        if (viewingThoughtId) openEditModal(viewingThoughtId);
+      });
+
+      document.getElementById('deleteThoughtBtn').addEventListener('click', () => {
+        const space = getActiveSpace();
+        const c = creatures.find(item => item.id === viewingThoughtId);
+        if (c) spawnPuff(c.x, c.y, 10);
+        space.thoughts = space.thoughts.filter(t => t.id !== viewingThoughtId);
+        saveState();
+        syncCreatures();
+        closeAllModals();
+      });
+
+      document.querySelectorAll('.theme-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const space = getActiveSpace();
+          space.theme = card.dataset.themeVal;
+          saveState();
+          applyTheme();
+        });
+      });
+
+      document.getElementById('mistDensityRange').addEventListener('input', e => {
+        state.mistDensity = parseFloat(e.target.value);
+        saveState();
+      });
+
+      document.getElementById('allWalkBtn').addEventListener('click', () => {
+        creatures.forEach(c => setBehavior(c, 'walk', 5.0));
+        closeAllModals();
+      });
+
+      document.getElementById('allGreetBtn').addEventListener('click', () => {
+        for (let i = 0; i + 1 < creatures.length; i += 2) {
+          startGreeting(creatures[i], creatures[i + 1]);
+        }
+        closeAllModals();
+      });
+
+      document.getElementById('deleteSpaceBtn').addEventListener('click', () => {
+        if (state.spaces.length <= 1) return;
+        state.spaces = state.spaces.filter(s => s.id !== state.activeSpaceId);
+        state.activeSpaceId = state.spaces[0].id;
+        saveState();
+        applyTheme();
+        renderSpacesNav();
+        syncCreatures();
+        closeAllModals();
+      });
+
+      applyTheme();
+      renderSpacesNav();
+      syncCreatures();
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>
