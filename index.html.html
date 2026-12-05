@@ -1,0 +1,3273 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Мысли в тумане</title>
+
+  <!-- Настройки PWA и иконка для добавления на экран «Домой» iOS / Android -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Мысли" />
+  <meta name="theme-color" content="#dfe3e8" />
+  <link id="svgFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3CradialGradient id='bg' cx='50%25' cy='45%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%23f2f3f5'/%3E%3Cstop offset='65%25' stop-color='%23dfe2e7'/%3E%3Cstop offset='100%25' stop-color='%23c9ced6'/%3E%3C/radialGradient%3E%3CradialGradient id='body' cx='38%25' cy='32%25' r='68%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='75%25' stop-color='%23f4f5f7'/%3E%3Cstop offset='100%25' stop-color='%23e1e4ea'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='116' fill='url(%23bg)'/%3E%3Ccircle cx='145' cy='150' r='85' fill='%23ffffff' opacity='0.35'/%3E%3Ccircle cx='380' cy='370' r='105' fill='%23ffffff' opacity='0.3'/%3E%3Cpath d='M168 242 C112 206, 92 246, 126 274 C104 288, 124 316, 166 292 Z' fill='%23ffffff' fill-opacity='0.85' stroke='%23d5dae2' stroke-width='3'/%3E%3Cpath d='M344 242 C400 206, 420 246, 386 274 C408 288, 388 316, 346 292 Z' fill='%23ffffff' fill-opacity='0.85' stroke='%23d5dae2' stroke-width='3'/%3E%3Cpath d='M226 338 L222 368 C222 374, 210 374, 208 370' fill='none' stroke='%238b93a1' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M286 338 L290 368 C290 374, 302 374, 304 370' fill='none' stroke='%238b93a1' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='256' cy='258' r='88' fill='url(%23body)'/%3E%3Cpath d='M222 252 Q231 242 240 252' fill='none' stroke='%235c6472' stroke-width='5.5' stroke-linecap='round'/%3E%3Cpath d='M272 252 Q281 242 290 252' fill='none' stroke='%235c6472' stroke-width='5.5' stroke-linecap='round'/%3E%3Cellipse cx='212' cy='268' rx='10' ry='6' fill='%23f3b8c2' opacity='0.55'/%3E%3Cellipse cx='300' cy='268' rx='10' ry='6' fill='%23f3b8c2' opacity='0.55'/%3E%3Cpath d='M248 270 Q256 277 264 270' fill='none' stroke='%236f7785' stroke-width='4.5' stroke-linecap='round'/%3E%3Ctext x='334' y='176' font-family='sans-serif' font-weight='600' font-size='24' fill='%238c94a3' opacity='0.75'%3Ez%3C/text%3E%3Ctext x='354' y='152' font-family='sans-serif' font-weight='600' font-size='32' fill='%238c94a3' opacity='0.55'%3EZ%3C/text%3E%3C/svg%3E" />
+  <link id="pngFavicon" rel="icon" type="image/png" sizes="180x180" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" />
+
+  <!-- Мгновенная генерация PNG-иконки 180x180 в памяти для закладок и экрана «Домой» iOS/Android -->
+  <script>
+    (function generateEmbeddedAppIcon() {
+      try {
+        const size = 180;
+        const s = size / 512;
+        const c = document.createElement('canvas');
+        c.width = size;
+        c.height = size;
+        const g = c.getContext('2d');
+        if (!g) return;
+
+        g.scale(s, s);
+
+        // Фон с мягким туманным градиентом
+        const bgGrad = g.createRadialGradient(256, 230, 20, 256, 256, 340);
+        bgGrad.addColorStop(0, '#f4f5f7');
+        bgGrad.addColorStop(0.65, '#e0e3e8');
+        bgGrad.addColorStop(1, '#c9ced6');
+        g.fillStyle = bgGrad;
+        g.fillRect(0, 0, 512, 512);
+
+        // Мягкие облачка дымки на фоне
+        g.fillStyle = 'rgba(255, 255, 255, 0.38)';
+        g.beginPath();
+        g.arc(145, 150, 92, 0, Math.PI * 2);
+        g.fill();
+
+        g.fillStyle = 'rgba(255, 255, 255, 0.32)';
+        g.beginPath();
+        g.arc(380, 370, 112, 0, Math.PI * 2);
+        g.fill();
+
+        // Ореол вокруг существа
+        const aura = g.createRadialGradient(256, 258, 60, 256, 258, 175);
+        aura.addColorStop(0, 'rgba(255, 255, 255, 0.65)');
+        aura.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        g.fillStyle = aura;
+        g.beginPath();
+        g.arc(256, 258, 175, 0, Math.PI * 2);
+        g.fill();
+
+        // Левое и правое крылышки
+        g.fillStyle = 'rgba(255, 255, 255, 0.88)';
+        g.strokeStyle = '#d3d8e0';
+        g.lineWidth = 4;
+
+        g.beginPath();
+        g.moveTo(168, 242);
+        g.bezierCurveTo(108, 204, 88, 246, 124, 276);
+        g.bezierCurveTo(102, 290, 122, 318, 166, 294);
+        g.closePath();
+        g.fill();
+        g.stroke();
+
+        g.beginPath();
+        g.moveTo(344, 242);
+        g.bezierCurveTo(404, 204, 424, 246, 388, 276);
+        g.bezierCurveTo(410, 290, 390, 318, 346, 294);
+        g.closePath();
+        g.fill();
+        g.stroke();
+
+        // Ножки
+        g.strokeStyle = '#868f9e';
+        g.lineWidth = 7;
+        g.lineCap = 'round';
+        g.beginPath();
+        g.moveTo(226, 338);
+        g.lineTo(222, 370);
+        g.quadraticCurveTo(220, 376, 208, 372);
+        g.moveTo(286, 338);
+        g.lineTo(290, 370);
+        g.quadraticCurveTo(292, 376, 304, 372);
+        g.stroke();
+
+        // Сферическое тело существа
+        const bodyGrad = g.createRadialGradient(222, 224, 20, 256, 258, 92);
+        bodyGrad.addColorStop(0, '#ffffff');
+        bodyGrad.addColorStop(0.75, '#f5f6f8');
+        bodyGrad.addColorStop(1, '#e1e4ea');
+
+        g.save();
+        g.shadowColor = 'rgba(70, 78, 94, 0.16)';
+        g.shadowBlur = 24;
+        g.shadowOffsetY = 10;
+        g.fillStyle = bodyGrad;
+        g.beginPath();
+        g.arc(256, 258, 90, 0, Math.PI * 2);
+        g.fill();
+        g.restore();
+
+        g.strokeStyle = 'rgba(255, 255, 255, 0.96)';
+        g.lineWidth = 4;
+        g.beginPath();
+        g.arc(256, 258, 90, 0, Math.PI * 2);
+        g.stroke();
+
+        // Маленький зелёный росток-иконка сверху внутри кружочка
+        g.strokeStyle = '#6aa382';
+        g.lineWidth = 6;
+        g.lineCap = 'round';
+        g.beginPath();
+        g.moveTo(256, 232);
+        g.quadraticCurveTo(256, 212, 256, 198);
+        g.stroke();
+
+        g.fillStyle = '#9bd1b1';
+        g.strokeStyle = '#6aa382';
+        g.lineWidth = 3.5;
+        g.beginPath();
+        g.moveTo(256, 214);
+        g.bezierCurveTo(234, 211, 226, 194, 238, 186);
+        g.bezierCurveTo(250, 189, 256, 200, 256, 214);
+        g.fill();
+        g.stroke();
+
+        g.fillStyle = '#7ebd98';
+        g.strokeStyle = '#5d9474';
+        g.beginPath();
+        g.moveTo(256, 206);
+        g.bezierCurveTo(278, 201, 286, 184, 274, 178);
+        g.bezierCurveTo(262, 181, 256, 192, 256, 206);
+        g.fill();
+        g.stroke();
+
+        // Счастливые глазки-дуги ^_^
+        g.strokeStyle = '#5c6472';
+        g.lineWidth = 6.5;
+        g.lineCap = 'round';
+        g.beginPath();
+        g.moveTo(218, 266);
+        g.quadraticCurveTo(228, 254, 238, 266);
+        g.moveTo(274, 266);
+        g.quadraticCurveTo(284, 254, 294, 266);
+        g.stroke();
+
+        // Розовый румянец
+        g.fillStyle = 'rgba(243, 176, 190, 0.6)';
+        g.beginPath();
+        g.ellipse(208, 280, 12, 7, 0, 0, Math.PI * 2);
+        g.ellipse(304, 280, 12, 7, 0, 0, Math.PI * 2);
+        g.fill();
+
+        // Улыбочка
+        g.strokeStyle = '#6f7785';
+        g.lineWidth = 5;
+        g.beginPath();
+        g.moveTo(248, 282);
+        g.quadraticCurveTo(256, 290, 264, 282);
+        g.stroke();
+
+        // Сонные буковки z Z
+        g.fillStyle = 'rgba(130, 139, 156, 0.78)';
+        g.font = '700 28px -apple-system, BlinkMacSystemFont, sans-serif';
+        g.fillText('z', 336, 176);
+        g.fillStyle = 'rgba(130, 139, 156, 0.56)';
+        g.font = '700 38px -apple-system, BlinkMacSystemFont, sans-serif';
+        g.fillText('Z', 358, 148);
+
+        const pngDataUrl = c.toDataURL('image/png');
+        const appleLink = document.getElementById('appleTouchIcon');
+        const pngLink = document.getElementById('pngFavicon');
+        if (appleLink) appleLink.href = pngDataUrl;
+        if (pngLink) pngLink.href = pngDataUrl;
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    :root {
+      --bg-base: #dfe3e8;
+      --bg-grad-1: #edf0f4;
+      --bg-grad-2: #d3d8e0;
+      --mist-color: 255, 255, 255;
+      --text-main: #3e4552;
+      --text-muted: #7b8494;
+      --glass-bg: rgba(255, 255, 255, 0.58);
+      --glass-border: rgba(255, 255, 255, 0.78);
+    }
+
+    body[data-theme="golden"] {
+      --bg-base: #ece3d2;
+      --bg-grad-1: #f7f1e3;
+      --bg-grad-2: #dfd1b8;
+      --mist-color: 255, 249, 235;
+      --text-main: #4f4436;
+      --text-muted: #8c7d68;
+      --glass-bg: rgba(255, 251, 242, 0.62);
+      --glass-border: rgba(255, 252, 245, 0.82);
+    }
+
+    body[data-theme="pink"] {
+      --bg-base: #ecdfe4;
+      --bg-grad-1: #f7eef2;
+      --bg-grad-2: #dfd0d7;
+      --mist-color: 255, 245, 249;
+      --text-main: #4f3e46;
+      --text-muted: #8e7782;
+      --glass-bg: rgba(255, 248, 251, 0.62);
+      --glass-border: rgba(255, 250, 252, 0.82);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+      touch-action: manipulation;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 50% 35%, var(--bg-grad-1) 0%, var(--bg-base) 55%, var(--bg-grad-2) 100%);
+      color: var(--text-main);
+      transition: background 0.8s ease, color 0.5s ease;
+    }
+
+    #mistCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      z-index: 1;
+    }
+
+    /* Нативный DOM-слой для фирменных стикеров и системных эмодзи поверх Canvas */
+    #emojiOverlay {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .creature-icon-wrap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 44px;
+      height: 44px;
+      margin-left: -22px;
+      margin-top: -22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 27px;
+      line-height: 1;
+      font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+      will-change: transform, opacity;
+      pointer-events: none;
+    }
+
+    .creature-icon-wrap svg {
+      width: 34px;
+      height: 34px;
+      display: block;
+      filter: drop-shadow(0 2px 4px rgba(60, 72, 92, 0.14));
+    }
+
+    /* Вспышка мягкой дымки при входе в мир мысли */
+    .dive-veil {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(255, 255, 255, 0.92), rgba(242, 245, 250, 0.85));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 40;
+      transition: opacity 0.28s ease;
+    }
+
+    .dive-veil.active {
+      opacity: 1;
+    }
+
+    /* Двухстрочная верхняя панель:
+       Строка 1: кнопки пространств (1, 2, +) или стрелка назад (←) + шестерёнка
+       Строка 2: отдельное облачко с названием текущего пространства или внутреннего мира */
+    .top-bar {
+      position: fixed;
+      top: max(26px, calc(env(safe-area-inset-top) + 16px));
+      left: max(16px, env(safe-area-inset-left));
+      right: max(16px, env(safe-area-inset-right));
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    .top-row-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .top-row-title {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      width: 100%;
+      min-height: 38px;
+    }
+
+    .spaces-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 2px 4px 2px 0;
+      pointer-events: auto;
+    }
+
+    .spaces-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill-btn {
+      flex-shrink: 0;
+      height: 38px;
+      min-width: 38px;
+      padding: 0 13px;
+      border-radius: 19px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    }
+
+    .pill-btn:hover {
+      color: var(--text-main);
+    }
+
+    .pill-btn.active {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text-main);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+    }
+
+    .add-space-btn {
+      flex-shrink: 0;
+      width: 38px;
+      min-width: 38px;
+      padding: 0;
+      font-size: 18px;
+    }
+
+    .icon-btn {
+      flex-shrink: 0;
+      width: 40px;
+      min-width: 40px;
+      height: 40px;
+      padding: 0;
+      border-radius: 50%;
+      pointer-events: auto;
+    }
+
+    /* Круглая кнопка возврата «←» во внутренних мирах */
+    .back-arrow-btn {
+      flex-shrink: 0;
+      width: 38px;
+      min-width: 38px;
+      height: 38px;
+      padding: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--text-main);
+    }
+
+    /* Отдельная строчка: парящее облачко названия текущего мира или пространства */
+    .world-cloud {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 38px;
+      min-width: 0;
+      max-width: 100%;
+      padding: 0 15px 0 12px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.72) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow:
+        0 8px 22px rgba(60, 72, 92, 0.07),
+        0 0 16px rgba(255, 255, 255, 0.7),
+        inset 0 2px 4px rgba(255, 255, 255, 0.98);
+      cursor: pointer;
+      pointer-events: auto;
+      animation: cloudBob 4.6s ease-in-out infinite;
+    }
+
+    .world-cloud::before,
+    .world-cloud::after {
+      content: '';
+      position: absolute;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .world-cloud::before {
+      width: 15px;
+      height: 15px;
+      top: -5px;
+      left: 16px;
+    }
+
+    .world-cloud::after {
+      width: 11px;
+      height: 11px;
+      top: -3px;
+      left: 28px;
+    }
+
+    @keyframes cloudBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2px); }
+    }
+
+    .world-cloud-icon {
+      width: 21px;
+      height: 21px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .world-cloud-icon svg {
+      width: 21px;
+      height: 21px;
+      display: block;
+    }
+
+    .world-cloud-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Нижняя центральная кнопка добавления мысли */
+    .bottom-add-wrap {
+      position: fixed;
+      bottom: max(28px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      pointer-events: auto;
+    }
+
+    .fab-add {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07), inset 0 1px 2px rgba(255, 255, 255, 0.9);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease, box-shadow 0.3s ease;
+      animation: fabFloat 5s ease-in-out infinite;
+    }
+
+    .fab-add:hover {
+      transform: scale(1.08);
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.1);
+    }
+
+    .fab-add:active {
+      transform: scale(0.94);
+    }
+
+    @keyframes fabFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    /* Модальные окна */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(40, 45, 55, 0.18);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 406px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-radius: 28px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(30, 35, 45, 0.14);
+      transform: translateY(14px) scale(0.97);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      color: #383f4c;
+    }
+
+    .modal-backdrop.open .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 600;
+      color: #2f3542;
+    }
+
+    .close-x {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(0, 0, 0, 0.05);
+      color: #6c7586;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .close-x:hover {
+      background: rgba(0, 0, 0, 0.1);
+    }
+
+    /* Поле ввода любого системного смайлика (font-size: 18px против авто-зума iOS) */
+    .custom-emoji-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding: 7px 12px;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.035);
+    }
+
+    .custom-emoji-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: #5b6373;
+    }
+
+    .custom-emoji-input {
+      width: 54px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(0, 0, 0, 0.1);
+      background: #ffffff;
+      text-align: center;
+      font-size: 18px;
+      font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+      outline: none;
+      user-select: text;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .custom-emoji-input:focus {
+      border-color: #687387;
+      box-shadow: 0 0 0 3px rgba(104, 115, 135, 0.15);
+    }
+
+    /* Вкладки категорий стикеров */
+    .emoji-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+
+    .emoji-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .emoji-tab {
+      flex-shrink: 0;
+      padding: 6px 11px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: rgba(0, 0, 0, 0.04);
+      color: #646d7e;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .emoji-tab:hover {
+      background: rgba(0, 0, 0, 0.07);
+    }
+
+    .emoji-tab.active {
+      background: #4b5362;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(75, 83, 98, 0.2);
+    }
+
+    /* Сетка стикеров */
+    .emoji-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .sticker-option {
+      border-radius: 16px;
+      border: 1.5px solid transparent;
+      background: rgba(0, 0, 0, 0.032);
+      padding: 8px 4px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .sticker-option:hover {
+      background: rgba(255, 255, 255, 0.92);
+      transform: translateY(-1px);
+    }
+
+    .sticker-option.selected {
+      background: #ffffff;
+      border-color: #687387;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.08);
+      transform: scale(1.04);
+    }
+
+    .sticker-option svg {
+      width: 34px;
+      height: 34px;
+      display: block;
+    }
+
+    .sticker-option-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: #6c7586;
+      text-align: center;
+      line-height: 1.1;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Поля ввода названия и заметки (font-size: 16px обязателен против авто-зума iOS) */
+    .thought-title-input {
+      width: 100%;
+      height: 44px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(0, 0, 0, 0.08);
+      background: rgba(255, 255, 255, 0.92);
+      padding: 0 14px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      color: #2f3542;
+      outline: none;
+      margin-bottom: 10px;
+      user-select: text;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .thought-title-input:focus {
+      border-color: #8c96a8;
+      background: #ffffff;
+    }
+
+    .thought-textarea {
+      width: 100%;
+      min-height: 76px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(0, 0, 0, 0.08);
+      background: rgba(255, 255, 255, 0.88);
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 1.45;
+      color: #2f3542;
+      resize: none;
+      outline: none;
+      margin-bottom: 14px;
+      user-select: text;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .thought-textarea:focus {
+      border-color: #8c96a8;
+      background: #ffffff;
+    }
+
+    .primary-btn {
+      width: 100%;
+      height: 46px;
+      border-radius: 16px;
+      border: none;
+      background: #4b5362;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s, background 0.2s;
+    }
+
+    .primary-btn:hover {
+      background: #3d4452;
+    }
+
+    .primary-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Карточка просмотра мысли */
+    .view-emoji-badge {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      font-size: 34px;
+      font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+    }
+
+    .view-emoji-badge svg {
+      width: 44px;
+      height: 44px;
+      display: block;
+    }
+
+    .view-thought-title {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.3;
+      text-align: center;
+      color: #252b36;
+      margin-bottom: 8px;
+      word-break: break-word;
+      user-select: text;
+    }
+
+    .view-text {
+      font-size: 15px;
+      line-height: 1.5;
+      text-align: center;
+      color: #5c6575;
+      margin-bottom: 18px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      user-select: text;
+    }
+
+    .view-text:empty {
+      display: none;
+    }
+
+    .dive-btn {
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #525c6e 0%, #3d4554 100%);
+      box-shadow: 0 8px 20px rgba(61, 69, 84, 0.2);
+    }
+
+    .dive-badge {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .soft-btn {
+      flex: 1;
+      min-width: 88px;
+      height: 40px;
+      border-radius: 14px;
+      border: 1px solid rgba(0, 0, 0, 0.07);
+      background: rgba(255, 255, 255, 0.72);
+      color: #495160;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .soft-btn:hover {
+      background: #ffffff;
+    }
+
+    .soft-btn.danger {
+      color: #b85c65;
+    }
+
+    /* Настройки */
+    .setting-group {
+      margin-bottom: 18px;
+    }
+
+    .setting-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #6f7787;
+      margin-bottom: 8px;
+    }
+
+    .theme-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .theme-card {
+      padding: 10px 8px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(0, 0, 0, 0.07);
+      background: rgba(255, 255, 255, 0.62);
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .theme-card.active {
+      border-color: #5e687a;
+      background: #ffffff;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    }
+
+    .theme-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      margin: 0 auto 6px;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .theme-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: #495160;
+    }
+
+    .range-input {
+      width: 100%;
+      accent-color: #5e687a;
+      cursor: pointer;
+    }
+
+    .settings-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body data-theme="default">
+
+  <canvas id="mistCanvas"></canvas>
+  <div id="emojiOverlay" aria-hidden="true"></div>
+  <div id="diveVeil" class="dive-veil" aria-hidden="true"></div>
+
+  <!-- Двухстрочная верхняя панель:
+       1-я строка: кнопки пространств (1, 2, +) или кнопка «←» + шестерёнка
+       2-я строка: отдельное облачко с названием текущего пространства или внутреннего мира -->
+  <div class="top-bar">
+    <div class="top-row-controls">
+      <div class="spaces-nav" id="spacesNav"></div>
+      <button class="pill-btn icon-btn" id="settingsBtn" title="Настройки" aria-label="Настройки">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="top-row-title" id="worldTitleRow"></div>
+  </div>
+
+  <!-- Крупный плюсик по центру снизу -->
+  <div class="bottom-add-wrap">
+    <button class="fab-add" id="addThoughtBtn" title="Новая мысль" aria-label="Новая мысль">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Модальное окно создания / редактирования мысли и мира -->
+  <div class="modal-backdrop" id="editModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title" id="editModalTitle">Новая мысль</div>
+        <button class="close-x" id="closeEditModal">&times;</button>
+      </div>
+
+      <div class="custom-emoji-bar">
+        <span class="custom-emoji-label">Свой смайлик с клавиатуры:</span>
+        <input type="text" maxlength="4" class="custom-emoji-input" id="customEmojiInput" placeholder="✨" aria-label="Свой смайлик" />
+      </div>
+
+      <div class="emoji-tabs" id="emojiTabs"></div>
+      <div class="emoji-grid" id="emojiGrid"></div>
+
+      <input type="text" maxlength="48" class="thought-title-input" id="thoughtTitleInput" placeholder="Название (например: Поход в магазин)" />
+      <textarea class="thought-textarea" id="thoughtInput" placeholder="Заметка или детали (необязательно)..."></textarea>
+      <button class="primary-btn" id="saveThoughtBtn">Отпустить в туман</button>
+    </div>
+  </div>
+
+  <!-- Модальное окно просмотра мысли -->
+  <div class="modal-backdrop" id="viewModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">Мысль</div>
+        <button class="close-x" id="closeViewModal">&times;</button>
+      </div>
+      <div class="view-emoji-badge" id="viewEmoji"></div>
+      <div class="view-thought-title" id="viewTitle"></div>
+      <div class="view-text" id="viewText"></div>
+
+      <button class="primary-btn dive-btn" id="diveWorldBtn">
+        <span>Войти в мир</span>
+        <span class="dive-badge" id="diveCountBadge" style="display: none;">0</span>
+      </button>
+
+      <div class="action-row">
+        <button class="soft-btn" id="editThoughtBtn">Изменить</button>
+        <button class="soft-btn danger" id="deleteThoughtBtn">Развеять</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно настроек -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">Настройки пространства</div>
+        <button class="close-x" id="closeSettingsModal">&times;</button>
+      </div>
+
+      <div class="setting-group">
+        <span class="setting-label">Название пространства</span>
+        <input type="text" maxlength="32" class="thought-title-input" id="spaceNameInput" placeholder="Например: Личное, Работа..." style="margin-bottom: 0;" />
+      </div>
+
+      <div class="setting-group">
+        <span class="setting-label">Оттенок дымки</span>
+        <div class="theme-selector" id="themeSelector">
+          <div class="theme-card active" data-theme-val="default">
+            <div class="theme-dot" style="background: radial-gradient(#f2f4f7, #cfd5de);"></div>
+            <div class="theme-name">Обычный</div>
+          </div>
+          <div class="theme-card" data-theme-val="golden">
+            <div class="theme-dot" style="background: radial-gradient(#faf3e3, #decba8);"></div>
+            <div class="theme-name">Золотистый</div>
+          </div>
+          <div class="theme-card" data-theme-val="pink">
+            <div class="theme-dot" style="background: radial-gradient(#faf0f4, #dec8d2);"></div>
+            <div class="theme-name">Нежно-розовый</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <span class="setting-label">Плотность тумана</span>
+        <input type="range" class="range-input" id="mistDensityRange" min="0.2" max="1" step="0.05" value="0.65" />
+      </div>
+
+      <div class="setting-group">
+        <span class="setting-label">Действия в тумане</span>
+        <div class="settings-actions">
+          <button class="soft-btn" id="allWalkBtn">Погулять всем</button>
+          <button class="soft-btn" id="allGreetBtn">Поздороваться</button>
+        </div>
+      </div>
+
+      <button class="soft-btn danger" id="deleteSpaceBtn" style="width: 100%; margin-top: 6px; display: none;">
+        Удалить текущее пространство
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'misty_thoughts_v11_tworow_28anim';
+
+      // 42 авторских пастельно-векторных стикера по 6 категориям
+      const STICKER_CATEGORIES = [
+        {
+          id: 'nature',
+          name: 'Природа',
+          items: [
+            {
+              id: 'sticker:sprout',
+              label: 'Росток',
+              svg: `<svg viewBox="0 0 40 40"><ellipse cx="20" cy="31" rx="10" ry="3.5" fill="#cbb79f"/><path d="M20 30 Q20 20 20 14" stroke="#6aa382" stroke-width="2.2" stroke-linecap="round"/><path d="M20 20 C13 19, 10 13, 14 10 C18 11, 20 15, 20 20 Z" fill="#9bd1b1" stroke="#6aa382" stroke-width="1.3"/><path d="M20 17 C27 15, 30 9, 26 7 C22 8, 20 12, 20 17 Z" fill="#7ebd98" stroke="#5d9474" stroke-width="1.3"/><circle cx="15" cy="13" r="1" fill="#ffffff" opacity="0.8"/></svg>`
+            },
+            {
+              id: 'sticker:whale',
+              label: 'Кит',
+              svg: `<svg viewBox="0 0 40 40"><defs><linearGradient id="g_wh" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#b7d7f0"/><stop offset="100%" stop-color="#87b2d6"/></linearGradient></defs><path d="M8 22 C8 14, 21 12, 27 18 L33 13 L31 20 L35 23 L28 24 C25 29, 11 29, 8 22 Z" fill="url(#g_wh)" stroke="#6892b5" stroke-width="1.4" stroke-linejoin="round"/><path d="M10 23 Q18 26 26 23" stroke="#eef6fc" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="13" cy="20" r="1.3" fill="#3a546b"/><path d="M18 12 Q17 8 14 9 M18 12 Q19 8 22 9" stroke="#9ec7e6" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>`
+            },
+            {
+              id: 'sticker:terrarium',
+              label: 'Террариум',
+              svg: `<svg viewBox="0 0 40 40"><defs><radialGradient id="g_ter" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#f7fcfa"/><stop offset="100%" stop-color="#c9e6dc"/></radialGradient></defs><circle cx="20" cy="21" r="14" fill="url(#g_ter)" stroke="#8cb8a8" stroke-width="1.5"/><path d="M9 26 Q20 22 31 26 A14 14 0 0 1 9 26 Z" fill="#9bc2b1"/><path d="M20 24 C20 18, 15 16, 13 18 C15 21, 18 21, 20 24 Z" fill="#5b9e82"/><path d="M20 24 C20 17, 25 14, 27 17 C25 20, 22 21, 20 24 Z" fill="#73b598"/><ellipse cx="15" cy="14" rx="3.5" ry="1.8" transform="rotate(-25 15 14)" fill="#ffffff" opacity="0.7"/></svg>`
+            },
+            {
+              id: 'sticker:leaf',
+              label: 'Лист',
+              svg: `<svg viewBox="0 0 40 40"><path d="M11 29 C11 16, 20 10, 30 10 C30 20, 24 29, 11 29 Z" fill="#a4d6b8" stroke="#689e7e" stroke-width="1.4" stroke-linejoin="round"/><path d="M10 30 L25 15" stroke="#5d9172" stroke-width="1.6" stroke-linecap="round"/><path d="M17 23 L17 18 M21 19 L25 19" stroke="#689e7e" stroke-width="1.2" stroke-linecap="round"/></svg>`
+            },
+            {
+              id: 'sticker:drop',
+              label: 'Капля',
+              svg: `<svg viewBox="0 0 40 40"><defs><linearGradient id="g_drp" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#d4efff"/><stop offset="100%" stop-color="#8ec4e8"/></linearGradient></defs><path d="M20 8 C20 8, 10 19, 10 25 A10 10 0 0 0 30 25 C30 19, 20 8, 20 8 Z" fill="url(#g_drp)" stroke="#699ec2" stroke-width="1.4"/><ellipse cx="16" cy="23" rx="2" ry="4" transform="rotate(-18 16 23)" fill="#ffffff" opacity="0.75"/></svg>`
+            },
+            {
+              id: 'sticker:flower',
+              label: 'Цветок',
+              svg: `<svg viewBox="0 0 40 40"><circle cx="20" cy="12" r="4.5" fill="#fad4e0"/><circle cx="27" cy="17" r="4.5" fill="#fad4e0"/><circle cx="25" cy="25" r="4.5" fill="#fad4e0"/><circle cx="15" cy="25" r="4.5" fill="#fad4e0"/><circle cx="13" cy="17" r="4.5" fill="#fad4e0"/><circle cx="20" cy="19.5" r="4.2" fill="#ffe394" stroke="#d9b152" stroke-width="1.2"/></svg>`
+            },
+            {
+              id: 'sticker:wave',
+              label: 'Волна',
+              svg: `<svg viewBox="0 0 40 40"><defs><linearGradient id="g_wav" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#bce3f5"/><stop offset="100%" stop-color="#7eb7d9"/></linearGradient></defs><path d="M6 26 C10 14, 24 11, 28 18 C30 21, 26 24, 23 22 C21 20, 23 18, 25 19 C21 16, 14 19, 15 26 L34 26 C31 30, 10 31, 6 26 Z" fill="url(#g_wav)" stroke="#5c93b5" stroke-width="1.4" stroke-linejoin="round"/><circle cx="31" cy="14" r="1.5" fill="#bce3f5"/></svg>`
+            }
+          ]
+        },
+        {
+          id: 'cosmos',
+          name: 'Космос',
+          items: [
+            {
+              id: 'sticker:moon',
+              label: 'Луна',
+              svg: `<svg viewBox="0 0 40 40"><defs><linearGradient id="g_mn" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff0b8"/><stop offset="100%" stop-color="#ebc66e"/></linearGradient></defs><path d="M23 9 A10 10 0 1 0 31 24 A8 8 0 1 1 23 9 Z" fill="url(#g_mn)" stroke="#c9a149" stroke-width="1.3"/><path d="M10 29 A4.5 4.5 0 0 1 13 21 A5.5 5.5 0 0 1 23 22 A4 4 0 0 1 25 29 Z" fill="#ffffff" stroke="#b8c4d4" stroke-width="1.3"/></svg>`
+            },
+            {
+              id: 'sticker:star',
+              label: 'Звезда',
+              svg: `<svg viewBox="0 0 40 40"><path d="M20 8 L23.3 15.2 L31.2 16.2 L25.4 21.6 L26.9 29.5 L20 25.6 L13.1 29.5 L14.6 21.6 L8.8 16.2 L16.7 15.2 Z" fill="#ffe699" stroke="#d4aa46" stroke-width="1.4" stroke-linejoin="round"/><circle cx="18" cy="17" r="1.5" fill="#ffffff" opacity="0.8"/></svg>`
+            },
+            {
+              id: 'sticker:planet',
+              label: 'Планета',
+              svg: `<svg viewBox="0 0 40 40"><defs><radialGradient id="g_sat" cx="35%" cy="35%" r="70%"><stop offset="0%" stop-color="#fae4c3"/><stop offset="100%" stop-color="#d9b07e"/></radialGradient></defs><circle cx="20" cy="20" r="8.5" fill="url(#g_sat)" stroke="#b38959" stroke-width="1.4"/><ellipse cx="20" cy="20" rx="16" ry="4.5" transform="rotate(-22 20 20)" fill="none" stroke="#8ea8c9" stroke-width="2"/><circle cx="31" cy="11" r="1.4" fill="#e8c36b"/></svg>`
+            },
+            {
+              id: 'sticker:constellation',
+              label: 'Созвездие',
+              svg: `<svg viewBox="0 0 40 40"><polyline points="10,26 17,15 24,20 31,11" fill="none" stroke="#8fa6c9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="26" r="2.5" fill="#ffe394" stroke="#c99f42" stroke-width="1"/><circle cx="17" cy="15" r="2.8" fill="#ffe394" stroke="#c99f42" stroke-width="1"/><circle cx="24" cy="20" r="2.2" fill="#ffe394" stroke="#c99f42" stroke-width="1"/><circle cx="31" cy="11" r="3" fill="#ffe394" stroke="#c99f42" stroke-width="1"/></svg>`
+            },
+            {
+              id: 'sticker:comet',
+              label: 'Комета',
+              svg: `<svg viewBox="0 0 40 40"><defs><linearGradient id="g_com" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#9ec5eb"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0.1"/></linearGradient></defs><path d="M12 27 L31 10 L24 22 L33 17 L16 30 Z" fill="url(#g_com)"/><circle cx="13" cy="27" r="5.5" fill="#fff0b3" stroke="#d6ad4d" stroke-width="1.4"/><circle cx="11.5" cy="25.5" r="1.5" fill="#ffffff"/></svg>`
+            },
+            {
+              id: 'sticker:sun',
+              label: 'Солнце',
+              svg: `<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="7.5" fill="#ffe08c" stroke="#d9a543" stroke-width="1.4"/><path d="M20 7 V10 M20 30 V33 M7 20 H10 M30 20 H33 M11 11 L13 13 M27 27 L29 29 M29 11 L27 13 M13 27 L11 29" stroke="#d9a543" stroke-width="1.6" stroke-linecap="round"/></svg>`
+            },
+            {
+              id: 'sticker:aurora',
+              label: 'Сияние',
+              svg: `<svg viewBox="0 0 40 40"><defs><linearGradient id="g_aur" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#9ee0c5"/><stop offset="55%" stop-color="#b7d4f7"/><stop offset="100%" stop-color="#e5ccf7" stop-opacity="0.2"/></linearGradient></defs><path d="M8 27 Q14 14 20 22 Q26 29 32 15 V26 Q26 34 20 28 Q14 22 8 31 Z" fill="url(#g_aur)" stroke="#7ab3a1" stroke-width="1.2"/><circle cx="13" cy="12" r="1.3" fill="#e8c36b"/><circle cx="27" cy="10" r="1.2" fill="#e8c36b"/></svg>`
+            }
+          ]
+        },
+        {
+          id: 'focus',
+          name: 'Фокус',
+          items: [
+            {
+              id: 'sticker:lighthouse',
+              label: 'Маяк',
+              svg: `<svg viewBox="0 0 40 40"><path d="M24 12 L35 8 V16 Z" fill="#fff0b3" opacity="0.85"/><path d="M16 32 L18 14 H22 L24 32 Z" fill="#ffffff" stroke="#7d8a9e" stroke-width="1.4"/><path d="M17.3 20 H22.7 M16.7 26 H23.3" stroke="#d98c8c" stroke-width="2.2"/><rect x="17.5" y="10" width="5" height="4" rx="1" fill="#ffe18c" stroke="#7d8a9e" stroke-width="1.2"/><path d="M16.5 10 L20 6.5 L23.5 10 Z" fill="#d98c8c" stroke="#7d8a9e" stroke-width="1.2"/><path d="M11 32 H29" stroke="#7d8a9e" stroke-width="1.6" stroke-linecap="round"/></svg>`
+            },
+            {
+              id: 'sticker:compass',
+              label: 'Компас',
+              svg: `<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="13" fill="#fcfaf5" stroke="#8a96a8" stroke-width="1.6"/><circle cx="20" cy="20" r="9.5" fill="none" stroke="#cbd3df" stroke-width="1"/><path d="M20 11 L22.5 20 H17.5 Z" fill="#d46e6e"/><path d="M20 29 L22.5 20 H17.5 Z" fill="#89a3c4"/><circle cx="20" cy="20" r="1.8" fill="#ffffff" stroke="#5c6678" stroke-width="1.2"/></svg>`
+            },
+            {
+              id: 'sticker:key',
+              label: 'Ключ',
+              svg: `<svg viewBox="0 0 40 40"><defs><linearGradient id="g_key" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f7e2a6"/><stop offset="100%" stop-color="#cfa95b"/></linearGradient></defs><circle cx="14" cy="16" r="5.5" fill="none" stroke="url(#g_key)" stroke-width="2.6"/><circle cx="14" cy="16" r="2" fill="#fff7db"/><path d="M18.5 19.5 L29 29 M25 25.5 L28 22.5 M27.5 28 L30.5 25" stroke="url(#g_key)" stroke-width="2.6" stroke-linecap="round"/></svg>`
+            },
+            {
+              id: 'sticker:hourglass',
+              label: 'Часы',
+              svg: `<svg viewBox="0 0 40 40"><path d="M12 8 H28 M12 32 H28" stroke="#8c7862" stroke-width="2" stroke-linecap="round"/><path d="M14 9 C14 16, 20 18, 20 20 C20 22, 14 24, 14 31 H26 C26 24, 20 22, 20 20 C20 18, 26 16, 26 9 Z" fill="#f2f7fc" stroke="#8c9eb5" stroke-width="1.4"/><path d="M15.5 30.5 Q20 26 24.5 30.5 Z" fill="#edd19c"/><path d="M17 14 H23 L20 18 Z" fill="#edd19c"/></svg>`
+            },
+            {
+              id: 'sticker:target',
+              label: 'Цель',
+              svg: `<svg viewBox="0 0 40 40"><circle cx="20" cy="21" r="12" fill="#ffffff" stroke="#93a5bd" stroke-width="1.5"/><circle cx="20" cy="21" r="7.5" fill="#edf4fc" stroke="#93a5bd" stroke-width="1.4"/><circle cx="20" cy="21" r="3" fill="#e38d8d"/><path d="M29 12 L21 20" stroke="#647287" stroke-width="1.8" stroke-linecap="round"/><path d="M28 9 L31 9 L31 12 L28 12 Z" fill="#9bd1b1"/></svg>`
+            },
+            {
+              id: 'sticker:bulb',
+              label: 'Идея',
+              svg: `<svg viewBox="0 0 40 40"><path d="M14 17 A6 6 0 1 1 26 17 C26 21, 23 22.5, 23 25 H17 C17 22.5, 14 21, 14 17 Z" fill="#fff2b8" stroke="#cfa54c" stroke-width="1.4"/><rect x="17" y="26" width="6" height="4" rx="1.5" fill="#d3dbe6" stroke="#7d8a9e" stroke-width="1.2"/><path d="M20 6 V8 M30 17 H32 M8 17 H10" stroke="#cfa54c" stroke-width="1.4" stroke-linecap="round"/></svg>`
+            },
+            {
+              id: 'sticker:crystal',
+              label: 'Кристалл',
+              svg: `<svg viewBox="0 0 40 40"><defs><linearGradient id="g_cry" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e3f3ff"/><stop offset="55%" stop-color="#c3def7"/><stop offset="100%" stop-color="#9cbce0"/></linearGradient></defs><polygon points="20,6 29,15 26,32 14,32 11,15" fill="url(#g_cry)" stroke="#7294ba" stroke-width="1.4" stroke-linejoin="round"/><polyline points="11,15 20,19 29,15" fill="none" stroke="#ffffff" stroke-width="1.3"/><line x1="20" y1="6" x2="20" y2="32" stroke="#ffffff" stroke-width="1.2" opacity="0.8"/></svg>`
+            }
+          ]
+        },
+        {
+          id: 'cozy',
+          name: 'Уют',
+          items: [
+            {
+              id: 'sticker:book',
+              label: 'Книга',
+              svg: `<svg viewBox="0 0 40 40"><path d="M20 13 C15 10, 9 11, 7 13 V29 C9 27, 15 26, 20 29 C25 26, 31 27, 33 29 V13 C31 11, 25 10, 20 13 Z" fill="#fffdf9" stroke="#8593a6" stroke-width="1.5" stroke-linejoin="round"/><path d="M20 13 V29" stroke="#8593a6" stroke-width="1.4"/><path d="M11 17 Q15 16 17 17 M11 21 Q15 20 17 21 M23 17 Q25 16 29 17 M23 21 Q25 20 29 21" stroke="#b5bfd0" stroke-width="1.3" stroke-linecap="round"/></svg>`
+            },
+            {
+              id: 'sticker:matcha',
+              label: 'Матча',
+              svg: `<svg viewBox="0 0 40 40"><path d="M10 17 H27 V24 A8.5 8.5 0 0 1 10 24 Z" fill="#ffffff" stroke="#8b99ab" stroke-width="1.5"/><path d="M27 19 H30 A3 3 0 0 1 30 24 H27" fill="none" stroke="#8b99ab" stroke-width="1.5"/><ellipse cx="18.5" cy="17" rx="8.5" ry="2.5" fill="#a8d1b5" stroke="#7aa688" stroke-width="1.2"/><path d="M15 12 Q14 9 16 7 M21 12 Q20 9 22 7" stroke="#b5c0cf" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>`
+            },
+            {
+              id: 'sticker:candle',
+              label: 'Свеча',
+              svg: `<svg viewBox="0 0 40 40"><rect x="13" y="18" width="14" height="14" rx="3" fill="#fff8eb" stroke="#bfa786" stroke-width="1.4"/><path d="M13 21 Q16 23 19 21 Q23 23 27 21" fill="none" stroke="#e3cfa8" stroke-width="1.4"/><line x1="20" y1="18" x2="20" y2="15" stroke="#7a6855" stroke-width="1.4"/><path d="M20 7 C17 11, 17 14.5, 20 15.5 C23 14.5, 23 11, 20 7 Z" fill="#ffd97d" stroke="#d99b43" stroke-width="1.1"/></svg>`
+            },
+            {
+              id: 'sticker:lantern',
+              label: 'Фонарик',
+              svg: `<svg viewBox="0 0 40 40"><path d="M16 11 Q20 7 24 11" fill="none" stroke="#7d899c" stroke-width="1.5"/><rect x="13" y="13" width="14" height="17" rx="4" fill="#fff6d6" stroke="#8592a6" stroke-width="1.5"/><circle cx="20" cy="21.5" r="4" fill="#ffd873"/><path d="M11 13 H29 M12 30 H28" stroke="#6f7b8f" stroke-width="2" stroke-linecap="round"/></svg>`
+            },
+            {
+              id: 'sticker:blanket',
+              label: 'Плед',
+              svg: `<svg viewBox="0 0 40 40"><rect x="9" y="12" width="22" height="16" rx="4" fill="#f7dce4" stroke="#bd8696" stroke-width="1.5"/><path d="M15 12 V28 M25 12 V28 M9 20 H31" stroke="#ffffff" stroke-width="1.4" opacity="0.8"/><path d="M12 28 V31 M20 28 V31 M28 28 V31" stroke="#bd8696" stroke-width="1.4" stroke-linecap="round"/></svg>`
+            },
+            {
+              id: 'sticker:pillow',
+              label: 'Подушка',
+              svg: `<svg viewBox="0 0 40 40"><path d="M10 12 Q20 15 30 12 Q28 21 30 30 Q20 27 10 30 Q12 21 10 12 Z" fill="#e6ecf7" stroke="#8c9bb3" stroke-width="1.5" stroke-linejoin="round"/><path d="M16 19 Q18 21 20 19 M22 19 Q24 21 26 19" stroke="#7b8aa3" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg>`
+            },
+            {
+              id: 'sticker:house',
+              label: 'Домик',
+              svg: `<svg viewBox="0 0 40 40"><polygon points="20,9 8,19 32,19" fill="#e8a798" stroke="#a66c5e" stroke-width="1.4" stroke-linejoin="round"/><rect x="11" y="19" width="18" height="12" rx="1.5" fill="#fffdf9" stroke="#8a96a8" stroke-width="1.4"/><rect x="18" y="23" width="4" height="8" fill="#d9be9c"/></svg>`
+            }
+          ]
+        },
+        {
+          id: 'creative',
+          name: 'Творчество',
+          items: [
+            {
+              id: 'sticker:teapot',
+              label: 'Чайник',
+              svg: `<svg viewBox="0 0 40 40"><ellipse cx="20" cy="23" rx="9" ry="7.5" fill="#d9ebe2" stroke="#769c89" stroke-width="1.5"/><path d="M11 22 L6 18 M29 19 C33 19, 33 26, 29 26" fill="none" stroke="#769c89" stroke-width="1.6" stroke-linecap="round"/><circle cx="20" cy="14" r="2" fill="#769c89"/></svg>`
+            },
+            {
+              id: 'sticker:origami',
+              label: 'Журавлик',
+              svg: `<svg viewBox="0 0 40 40"><polygon points="6,19 14,17 17,23" fill="#e3ecf7" stroke="#7c91ab" stroke-width="1.3" stroke-linejoin="round"/><polygon points="14,17 24,10 21,21" fill="#ffffff" stroke="#7c91ab" stroke-width="1.3" stroke-linejoin="round"/><polygon points="17,23 26,20 22,28" fill="#d2e0f0" stroke="#7c91ab" stroke-width="1.3" stroke-linejoin="round"/><polygon points="24,18 33,11 26,22" fill="#f2f6fc" stroke="#7c91ab" stroke-width="1.3" stroke-linejoin="round"/></svg>`
+            },
+            {
+              id: 'sticker:feather',
+              label: 'Перо',
+              svg: `<svg viewBox="0 0 40 40"><path d="M29 9 C21 10, 14 17, 13 26 L21 24 C27 21, 30 15, 29 9 Z" fill="#e8effa" stroke="#7c90ad" stroke-width="1.4" stroke-linejoin="round"/><path d="M10 31 L25 14" stroke="#687b96" stroke-width="1.6" stroke-linecap="round"/></svg>`
+            },
+            {
+              id: 'sticker:brush',
+              label: 'Кисть',
+              svg: `<svg viewBox="0 0 40 40"><path d="M11 29 C9 26, 11 22, 15 21 L18 24 C17 28, 13 30, 11 29 Z" fill="#f2a7b8" stroke="#b56e7e" stroke-width="1.3"/><path d="M16 22 L28 10 L30 12 L18 24 Z" fill="#e8d2b5" stroke="#998266" stroke-width="1.3"/></svg>`
+            },
+            {
+              id: 'sticker:note',
+              label: 'Нота',
+              svg: `<svg viewBox="0 0 40 40"><circle cx="14" cy="27" r="4" fill="#c9bbf0" stroke="#7d6da8" stroke-width="1.5"/><circle cx="26" cy="24" r="4" fill="#c9bbf0" stroke="#7d6da8" stroke-width="1.5"/><path d="M18 27 V13 L30 10 V24" fill="none" stroke="#7d6da8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+            },
+            {
+              id: 'sticker:palette',
+              label: 'Палитра',
+              svg: `<svg viewBox="0 0 40 40"><path d="M20 9 C12 9, 8 15, 8 21 C8 27, 13 31, 18 31 C20 31, 21 29, 21 27.5 C21 26, 22 25, 23.5 25 H26 C30 25, 32 22, 32 19 C32 13, 27 9, 20 9 Z" fill="#fbf6ee" stroke="#9e8e7b" stroke-width="1.5"/><circle cx="14" cy="17" r="2" fill="#e899a8"/><circle cx="20" cy="14" r="2" fill="#f0cf7d"/><circle cx="26" cy="17" r="2" fill="#8cc4ab"/><circle cx="14" cy="23" r="2" fill="#8eb8e0"/></svg>`
+            },
+            {
+              id: 'sticker:camera',
+              label: 'Кадр',
+              svg: `<svg viewBox="0 0 40 40"><rect x="8" y="13" width="24" height="17" rx="4" fill="#edf1f7" stroke="#7a879c" stroke-width="1.5"/><path d="M15 13 L17 10 H23 L25 13" fill="#edf1f7" stroke="#7a879c" stroke-width="1.4"/><circle cx="20" cy="21.5" r="5" fill="#b7d2eb" stroke="#6c7e96" stroke-width="1.5"/><circle cx="18.5" cy="20" r="1.4" fill="#ffffff"/></svg>`
+            }
+          ]
+        },
+        {
+          id: 'mystic',
+          name: 'Мистика',
+          items: [
+            {
+              id: 'sticker:letter',
+              label: 'Письмо',
+              svg: `<svg viewBox="0 0 40 40"><rect x="8" y="12" width="24" height="16" rx="3" fill="#fffdf9" stroke="#8a96a8" stroke-width="1.5"/><polyline points="8,13 20,22 32,13" fill="none" stroke="#8a96a8" stroke-width="1.4"/><circle cx="20" cy="21" r="2.5" fill="#e899a8"/></svg>`
+            },
+            {
+              id: 'sticker:yarn',
+              label: 'Клубок',
+              svg: `<svg viewBox="0 0 40 40"><circle cx="20" cy="21" r="11" fill="#f5ccd8" stroke="#bd8696" stroke-width="1.5"/><path d="M11 17 Q20 13 29 18 M10 23 Q20 19 30 23 M15 11 Q18 21 14 30 M24 11 Q21 21 25 30" fill="none" stroke="#bd8696" stroke-width="1.2"/><path d="M28 29 Q33 32 35 28" fill="none" stroke="#bd8696" stroke-width="1.5" stroke-linecap="round"/></svg>`
+            },
+            {
+              id: 'sticker:dreamcatcher',
+              label: 'Ловец снов',
+              svg: `<svg viewBox="0 0 40 40"><circle cx="20" cy="17" r="9" fill="none" stroke="#9c8974" stroke-width="1.6"/><polygon points="20,9 27,21 13,21" fill="none" stroke="#c7b59f" stroke-width="1.1"/><polygon points="20,25 27,13 13,13" fill="none" stroke="#c7b59f" stroke-width="1.1"/><path d="M15 25 L14 33 M20 26 L20 35 M25 25 L26 33" stroke="#99b5c9" stroke-width="1.5" stroke-linecap="round"/></svg>`
+            },
+            {
+              id: 'sticker:eye',
+              label: 'Око',
+              svg: `<svg viewBox="0 0 40 40"><path d="M7 20 Q20 10 33 20 Q20 30 7 20 Z" fill="#ffffff" stroke="#7d8ba3" stroke-width="1.5" stroke-linejoin="round"/><circle cx="20" cy="20" r="5" fill="#9fc2e3" stroke="#6682a1" stroke-width="1.3"/><circle cx="20" cy="20" r="2" fill="#46576e"/><circle cx="18.5" cy="18.5" r="1.1" fill="#ffffff"/></svg>`
+            },
+            {
+              id: 'sticker:mushroom',
+              label: 'Грибочек',
+              svg: `<svg viewBox="0 0 40 40"><defs><linearGradient id="g_msh" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f2b8a2"/><stop offset="100%" stop-color="#d98c73"/></linearGradient></defs><path d="M16 22 L15 31 Q20 33 25 31 L24 22 Z" fill="#f5efe6" stroke="#b5a695" stroke-width="1.4"/><path d="M8 22 C8 12, 32 12, 32 22 Q20 25 8 22 Z" fill="url(#g_msh)" stroke="#b86f58" stroke-width="1.4"/><circle cx="15" cy="17" r="2" fill="#fffaf5" opacity="0.85"/><circle cx="24" cy="16" r="2.4" fill="#fffaf5" opacity="0.85"/></svg>`
+            },
+            {
+              id: 'sticker:shell',
+              label: 'Ракушка',
+              svg: `<svg viewBox="0 0 40 40"><path d="M20 30 L10 19 C10 12, 30 12, 30 19 Z" fill="#fae6dc" stroke="#ba9382" stroke-width="1.4" stroke-linejoin="round"/><path d="M20 30 V13 M20 30 L14 15 M20 30 L26 15" stroke="#ba9382" stroke-width="1.1"/></svg>`
+            },
+            {
+              id: 'sticker:clover',
+              label: 'Клевер',
+              svg: `<svg viewBox="0 0 40 40"><circle cx="16" cy="15" r="4.5" fill="#9cd4b3" stroke="#639c7a" stroke-width="1.2"/><circle cx="24" cy="15" r="4.5" fill="#9cd4b3" stroke="#639c7a" stroke-width="1.2"/><circle cx="16" cy="23" r="4.5" fill="#9cd4b3" stroke="#639c7a" stroke-width="1.2"/><circle cx="24" cy="23" r="4.5" fill="#9cd4b3" stroke="#639c7a" stroke-width="1.2"/><path d="M20 24 Q20 30 16 33" fill="none" stroke="#639c7a" stroke-width="1.6" stroke-linecap="round"/></svg>`
+            }
+          ]
+        }
+      ];
+
+      const STICKER_SVG_MAP = new Map();
+      STICKER_CATEGORIES.forEach(cat => {
+        cat.items.forEach(item => {
+          STICKER_SVG_MAP.set(item.id, item.svg);
+        });
+      });
+
+      function renderIconToElement(el, iconValue) {
+        if (!el) return;
+        if (iconValue && STICKER_SVG_MAP.has(iconValue)) {
+          el.innerHTML = STICKER_SVG_MAP.get(iconValue);
+        } else {
+          el.textContent = iconValue || '✨';
+        }
+      }
+
+      function extractFirstEmoji(str) {
+        if (!str) return '';
+        const trimmed = str.trim();
+        if (!trimmed) return '';
+        if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+          const segmenter = new Intl.Segmenter('ru', { granularity: 'grapheme' });
+          const first = segmenter.segment(trimmed)[Symbol.iterator]().next().value;
+          return first ? first.segment : '';
+        }
+        return Array.from(trimmed)[0] || '';
+      }
+
+      function resetViewportScale() {
+        if (document.activeElement && typeof document.activeElement.blur === 'function') {
+          document.activeElement.blur();
+        }
+        window.scrollTo(0, 0);
+        setTimeout(() => window.scrollTo(0, 0), 60);
+      }
+
+      let state = loadState();
+      let worldPath = [];
+      let editingThoughtId = null;
+      let viewingThoughtId = null;
+      let selectedCategoryIndex = 0;
+      let selectedIcon = STICKER_CATEGORIES[0].items[0].id;
+
+      let creatures = [];
+      let mistClouds = [];
+      let particles = [];
+      let zzzParticles = [];
+
+      let dragCreature = null;
+      let dragOffsetX = 0;
+      let dragOffsetY = 0;
+      let pointerDownPos = null;
+      let wasDragged = false;
+      let lastTapTime = 0;
+      let lastTapCreatureId = null;
+
+      const canvas = document.getElementById('mistCanvas');
+      const ctx = canvas.getContext('2d');
+      const emojiOverlay = document.getElementById('emojiOverlay');
+      const diveVeil = document.getElementById('diveVeil');
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function normalizeThoughtsTree(list) {
+        if (!Array.isArray(list)) return [];
+        return list.map(t => {
+          let rawTitle = (t.title || '').trim();
+          let rawNote = (t.text || '').trim();
+          if (!rawTitle && rawNote) {
+            const firstLine = rawNote.split('\n')[0];
+            rawTitle = firstLine.length > 36 ? firstLine.slice(0, 36).trim() : firstLine;
+            if (rawTitle === rawNote) rawNote = '';
+          }
+          let normalizedIcon = t.icon || 'sticker:sprout';
+          if (normalizedIcon.startsWith('stk:')) {
+            const candidate = 'sticker:' + normalizedIcon.slice(4);
+            normalizedIcon = STICKER_SVG_MAP.has(candidate) ? candidate : 'sticker:sprout';
+          }
+          return {
+            id: t.id || ('t_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
+            icon: normalizedIcon,
+            title: rawTitle || 'Мысль',
+            text: rawNote,
+            children: normalizeThoughtsTree(t.children)
+          };
+        });
+      }
+
+      function loadState() {
+        try {
+          const raw =
+            localStorage.getItem(STORAGE_KEY) ||
+            localStorage.getItem('misty_thoughts_v10_clean_nav') ||
+            localStorage.getItem('misty_thoughts_v9_titles');
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.spaces) && parsed.spaces.length > 0) {
+              parsed.spaces = parsed.spaces.map(sp => ({
+                id: sp.id,
+                name: sp.name || '',
+                theme: sp.theme || 'default',
+                thoughts: normalizeThoughtsTree(sp.thoughts)
+              }));
+              return parsed;
+            }
+          }
+        } catch (e) {}
+
+        return {
+          activeSpaceId: 'space_1',
+          mistDensity: 0.65,
+          spaces: [
+            {
+              id: 'space_1',
+              name: '',
+              theme: 'default',
+              thoughts: [
+                {
+                  id: 't_sample_1',
+                  icon: 'sticker:sprout',
+                  title: 'Поход в магазин',
+                  text: 'Свежий хлеб, зелень и ягоды к вечеру',
+                  children: [
+                    {
+                      id: 't_sub_1',
+                      icon: 'sticker:leaf',
+                      title: 'Зелень и овощи',
+                      text: '',
+                      children: []
+                    },
+                    {
+                      id: 't_sub_2',
+                      icon: 'sticker:matcha',
+                      title: 'Чай матча',
+                      text: '',
+                      children: []
+                    }
+                  ]
+                },
+                {
+                  id: 't_sample_2',
+                  icon: 'sticker:target',
+                  title: 'Фокус дня',
+                  text: '',
+                  children: []
+                }
+              ]
+            }
+          ]
+        };
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function getActiveSpace() {
+        let sp = state.spaces.find(s => s.id === state.activeSpaceId);
+        if (!sp) {
+          sp = state.spaces[0];
+          state.activeSpaceId = sp.id;
+        }
+        return sp;
+      }
+
+      function getCurrentLevelContext() {
+        const space = getActiveSpace();
+        let currentList = space.thoughts;
+        const validPath = [];
+        let parentThought = null;
+
+        for (const id of worldPath) {
+          const found = currentList.find(t => t.id === id);
+          if (found) {
+            if (!Array.isArray(found.children)) found.children = [];
+            validPath.push(id);
+            parentThought = found;
+            currentList = found.children;
+          } else {
+            break;
+          }
+        }
+
+        if (validPath.length !== worldPath.length) {
+          worldPath = validPath;
+        }
+
+        return { space, thoughts: currentList, parentThought };
+      }
+
+      function transitionThroughMist(callback) {
+        diveVeil.classList.add('active');
+        setTimeout(() => {
+          callback();
+          renderTopNav();
+          syncCreatures();
+          setTimeout(() => {
+            diveVeil.classList.remove('active');
+          }, 60);
+        }, 220);
+      }
+
+      function enterThoughtWorld(thoughtId) {
+        const { thoughts } = getCurrentLevelContext();
+        const target = thoughts.find(t => t.id === thoughtId);
+        if (!target) return;
+        if (!Array.isArray(target.children)) target.children = [];
+        closeAllModals();
+        transitionThroughMist(() => {
+          worldPath.push(target.id);
+        });
+      }
+
+      function exitThoughtWorld() {
+        if (worldPath.length === 0) return;
+        closeAllModals();
+        transitionThroughMist(() => {
+          worldPath.pop();
+        });
+      }
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        creatures.forEach(c => {
+          c.x = Math.max(55, Math.min(width - 55, c.x));
+          c.y = Math.max(136, Math.min(height - 115, c.y));
+        });
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function initMist() {
+        mistClouds = [];
+        for (let i = 0; i < 11; i++) {
+          mistClouds.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: 180 + Math.random() * 240,
+            vx: (Math.random() - 0.5) * 0.22,
+            vy: (Math.random() - 0.5) * 0.14,
+            alpha: 0.14 + Math.random() * 0.16,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+      }
+      initMist();
+
+      function createCreature(thought, index, total) {
+        const angle = (index / Math.max(1, total)) * Math.PI * 2 + Math.random() * 0.6;
+        const dist = Math.min(width, height) * (0.14 + Math.random() * 0.18);
+        const cx = width * 0.5 + Math.cos(angle) * dist;
+        const cy = height * 0.5 + Math.sin(angle) * dist;
+
+        const domEl = document.createElement('div');
+        domEl.className = 'creature-icon-wrap';
+        renderIconToElement(domEl, thought.icon);
+        emojiOverlay.appendChild(domEl);
+
+        return {
+          id: thought.id,
+          icon: thought.icon || 'sticker:sprout',
+          title: thought.title,
+          text: thought.text,
+          hasChildren: Array.isArray(thought.children) && thought.children.length > 0,
+          domEl,
+          x: Math.max(70, Math.min(width - 70, cx)),
+          y: Math.max(138, Math.min(height - 125, cy)),
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.25,
+          radius: 31,
+          phase: Math.random() * Math.PI * 2,
+          behavior: 'float',
+          behaviorTimer: 4.5 + Math.random() * 4.5,
+          actionElapsed: 0,
+          facing: Math.random() < 0.5 ? -1 : 1,
+          walkTargetX: cx,
+          walkTargetY: cy,
+          hopVelocity: 0,
+          hopOffset: 0,
+          squashX: 1,
+          squashY: 1,
+          spinAngle: 0,
+          wingAngle: 0,
+          legPhase: 0,
+          partnerId: null,
+          auxTimer: 0,
+          starObj: null
+        };
+      }
+
+      function syncCreatures() {
+        const { thoughts } = getCurrentLevelContext();
+        const activeIds = new Set(thoughts.map(t => t.id));
+
+        creatures.forEach(c => {
+          if (!activeIds.has(c.id) && c.domEl) {
+            c.domEl.remove();
+          }
+        });
+
+        const existingMap = new Map(creatures.map(c => [c.id, c]));
+        creatures = thoughts.map((t, idx) => {
+          const prev = existingMap.get(t.id);
+          const hasChildren = Array.isArray(t.children) && t.children.length > 0;
+          if (prev) {
+            if (prev.icon !== t.icon) {
+              prev.icon = t.icon || 'sticker:sprout';
+              renderIconToElement(prev.domEl, prev.icon);
+            }
+            prev.title = t.title;
+            prev.text = t.text;
+            prev.hasChildren = hasChildren;
+            return prev;
+          }
+          return createCreature(t, idx, thoughts.length);
+        });
+      }
+
+      // Все 28 поведений существ
+      const FUN_BEHAVIORS = [
+        'walk', 'flutter', 'hop', 'sit', 'lie', 'sleep',
+        'spin', 'wave', 'peek', 'stretch', 'dance', 'bubble',
+        'meditate', 'sneeze', 'lookaround', 'wiggle', 'umbrella',
+        'crown', 'read', 'tea', 'star_catch', 'yawn', 'flip',
+        'hug_self', 'whistle', 'roll'
+      ];
+
+      function setBehavior(c, type, customDuration) {
+        c.behavior = type;
+        c.actionElapsed = 0;
+        c.partnerId = null;
+        c.spinAngle = 0;
+        c.starObj = null;
+
+        if (type === 'float') {
+          c.behaviorTimer = customDuration || (4.5 + Math.random() * 4.0);
+          c.hopOffset = 0;
+        } else if (type === 'walk') {
+          c.behaviorTimer = customDuration || (4.2 + Math.random() * 2.2);
+          const goRight = c.x < width * 0.5;
+          c.facing = goRight ? 1 : -1;
+          c.walkTargetX = goRight
+            ? Math.min(width - 70, c.x + 120 + Math.random() * 150)
+            : Math.max(70, c.x - 120 - Math.random() * 150);
+          c.walkTargetY = Math.max(138, Math.min(height - 130, c.y + (Math.random() - 0.5) * 60));
+        } else if (type === 'flutter') {
+          c.behaviorTimer = customDuration || (3.8 + Math.random() * 1.5);
+          c.vy = -0.7;
+        } else if (type === 'hop') {
+          c.behaviorTimer = customDuration || (3.2 + Math.random() * 1.2);
+          c.hopVelocity = -4.2;
+          c.squashX = 1.18;
+          c.squashY = 0.82;
+          spawnPuff(c.x, c.y + c.radius, 4);
+        } else if (type === 'sit') {
+          c.behaviorTimer = customDuration || (4.8 + Math.random() * 2.5);
+          c.squashX = 1.12;
+          c.squashY = 0.88;
+        } else if (type === 'lie') {
+          c.behaviorTimer = customDuration || (5.2 + Math.random() * 3.0);
+        } else if (type === 'sleep') {
+          c.behaviorTimer = customDuration || (5.5 + Math.random() * 3.0);
+          c.auxTimer = 0.35;
+        } else if (type === 'spin') {
+          c.behaviorTimer = customDuration || 3.2;
+          c.auxTimer = 0.12;
+        } else if (type === 'wave') {
+          c.behaviorTimer = customDuration || 3.6;
+        } else if (type === 'peek') {
+          c.behaviorTimer = customDuration || 4.2;
+        } else if (type === 'stretch') {
+          c.behaviorTimer = customDuration || 3.5;
+        } else if (type === 'dance') {
+          c.behaviorTimer = customDuration || 4.6;
+          c.auxTimer = 0.4;
+        } else if (type === 'bubble') {
+          c.behaviorTimer = customDuration || 4.8;
+          c.auxTimer = 0.3;
+        } else if (type === 'meditate') {
+          c.behaviorTimer = customDuration || 5.4;
+        } else if (type === 'sneeze') {
+          c.behaviorTimer = customDuration || 3.2;
+          c.auxTimer = 0;
+        } else if (type === 'lookaround') {
+          c.behaviorTimer = customDuration || 4.0;
+        } else if (type === 'wiggle') {
+          c.behaviorTimer = customDuration || 3.4;
+        } else if (type === 'umbrella') {
+          c.behaviorTimer = customDuration || 5.2;
+          c.vy = -0.35;
+        } else if (type === 'crown') {
+          c.behaviorTimer = customDuration || 4.8;
+          spawnSparkle(c.x, c.y - c.radius - 10, 4);
+        } else if (type === 'read') {
+          c.behaviorTimer = customDuration || 5.5;
+        } else if (type === 'tea') {
+          c.behaviorTimer = customDuration || 5.2;
+          c.auxTimer = 0.3;
+        } else if (type === 'star_catch') {
+          c.behaviorTimer = customDuration || 3.8;
+          c.starObj = {
+            x: c.x + c.facing * 26,
+            y: c.y - 110,
+            caught: false
+          };
+        } else if (type === 'yawn') {
+          c.behaviorTimer = customDuration || 3.8;
+        } else if (type === 'flip') {
+          c.behaviorTimer = customDuration || 2.8;
+          c.hopVelocity = -5.6;
+          spawnSparkle(c.x, c.y, 6);
+        } else if (type === 'hug_self') {
+          c.behaviorTimer = customDuration || 4.4;
+        } else if (type === 'whistle') {
+          c.behaviorTimer = customDuration || 4.5;
+          c.auxTimer = 0.25;
+        } else if (type === 'roll') {
+          c.behaviorTimer = customDuration || 4.0;
+          c.facing = c.x < width * 0.5 ? 1 : -1;
+        }
+      }
+
+      function pickNextCalmBehavior(c) {
+        if (c.behavior !== 'float') {
+          if (c.behavior === 'flutter' || c.behavior === 'umbrella') {
+            setBehavior(c, 'hop', 2.2);
+            return;
+          }
+          setBehavior(c, 'float', 4.5 + Math.random() * 4.0);
+          return;
+        }
+
+        if (creatures.length >= 2 && Math.random() < 0.16) {
+          const neighbor = creatures.find(other =>
+            other.id !== c.id &&
+            other.behavior === 'float' &&
+            Math.hypot(other.x - c.x, other.y - c.y) < 230
+          );
+          if (neighbor) {
+            startGreeting(c, neighbor);
+            return;
+          }
+        }
+
+        const chosen = FUN_BEHAVIORS[Math.floor(Math.random() * FUN_BEHAVIORS.length)];
+        setBehavior(c, chosen);
+      }
+
+      function startGreeting(a, b) {
+        a.behavior = 'greet';
+        b.behavior = 'greet';
+        a.partnerId = b.id;
+        b.partnerId = a.id;
+        a.behaviorTimer = 4.5;
+        b.behaviorTimer = 4.5;
+        a.actionElapsed = 0;
+        b.actionElapsed = 0;
+        a.facing = b.x >= a.x ? 1 : -1;
+        b.facing = a.x >= b.x ? 1 : -1;
+      }
+
+      function spawnPuff(x, y, count = 5) {
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: x + (Math.random() - 0.5) * 20,
+            y: y + (Math.random() - 0.5) * 8,
+            vx: (Math.random() - 0.5) * 1.2,
+            vy: -0.3 - Math.random() * 0.7,
+            r: 4 + Math.random() * 6,
+            alpha: 0.6,
+            type: 'puff'
+          });
+        }
+      }
+
+      function spawnSparkle(x, y, count = 4) {
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: x + (Math.random() - 0.5) * 34,
+            y: y + (Math.random() - 0.5) * 34,
+            vx: (Math.random() - 0.5) * 1.1,
+            vy: -0.5 - Math.random() * 0.9,
+            r: 3 + Math.random() * 3,
+            alpha: 0.95,
+            type: 'sparkle'
+          });
+        }
+      }
+
+      function spawnBubble(x, y) {
+        particles.push({
+          x,
+          y,
+          vx: (Math.random() - 0.5) * 0.6,
+          vy: -0.75 - Math.random() * 0.45,
+          r: 4 + Math.random() * 5,
+          alpha: 0.85,
+          phase: Math.random() * Math.PI * 2,
+          type: 'bubble'
+        });
+      }
+
+      function spawnNote(x, y, symbol = '♪') {
+        particles.push({
+          x,
+          y,
+          vx: (Math.random() - 0.5) * 0.7,
+          vy: -0.8 - Math.random() * 0.4,
+          r: 13,
+          alpha: 0.9,
+          symbol,
+          phase: Math.random() * Math.PI * 2,
+          type: 'note'
+        });
+      }
+
+      function spawnHeart(x, y) {
+        particles.push({
+          x,
+          y: y - 16,
+          vx: (Math.random() - 0.5) * 0.4,
+          vy: -0.75,
+          r: 12,
+          alpha: 0.95,
+          type: 'heart'
+        });
+      }
+
+      function spawnZzz(x, y) {
+        zzzParticles.push({
+          x: x + 16,
+          y: y - 22,
+          vx: 0.25 + Math.random() * 0.2,
+          vy: -0.55,
+          alpha: 0.85,
+          size: 11 + Math.random() * 5,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+
+      let lastTime = performance.now();
+
+      function update(now) {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+
+        mistClouds.forEach(m => {
+          m.phase += dt * 0.25;
+          m.x += m.vx + Math.sin(m.phase) * 0.12;
+          m.y += m.vy + Math.cos(m.phase * 0.8) * 0.08;
+          if (m.x < -m.r) m.x = width + m.r;
+          if (m.x > width + m.r) m.x = -m.r;
+          if (m.y < -m.r) m.y = height + m.r;
+          if (m.y > height + m.r) m.y = -m.r;
+        });
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          if (p.phase !== undefined) p.phase += dt * 3;
+          p.x += p.vx + (p.type === 'bubble' || p.type === 'note' ? Math.sin(p.phase) * 0.3 : 0);
+          p.y += p.vy;
+          p.alpha -= dt * (p.type === 'bubble' ? 0.28 : 0.52);
+          if (p.type === 'puff') p.r += dt * 6;
+          if (p.alpha <= 0) particles.splice(i, 1);
+        }
+
+        for (let i = zzzParticles.length - 1; i >= 0; i--) {
+          const z = zzzParticles[i];
+          z.phase += dt * 3;
+          z.x += z.vx + Math.sin(z.phase) * 0.25;
+          z.y += z.vy;
+          z.alpha -= dt * 0.32;
+          if (z.alpha <= 0) zzzParticles.splice(i, 1);
+        }
+
+        creatures.forEach(c => {
+          c.phase += dt * 1.8;
+          c.actionElapsed += dt;
+          c.squashX += (1 - c.squashX) * Math.min(1, dt * 8);
+          c.squashY += (1 - c.squashY) * Math.min(1, dt * 8);
+
+          if (dragCreature && dragCreature.id === c.id) {
+            c.vx = 0;
+            c.vy = 0;
+            c.hopOffset = 0;
+            c.spinAngle = 0;
+            return;
+          }
+
+          c.behaviorTimer -= dt;
+          if (c.behaviorTimer <= 0) {
+            pickNextCalmBehavior(c);
+          }
+
+          const marginX = 64;
+          const marginTop = 136;
+          const marginBottom = 115;
+
+          if (c.x < marginX) c.vx += (marginX - c.x) * 0.015;
+          if (c.x > width - marginX) c.vx -= (c.x - (width - marginX)) * 0.015;
+          if (c.y < marginTop) c.vy += (marginTop - c.y) * 0.015;
+          if (c.y > height - marginBottom) c.vy -= (c.y - (height - marginBottom)) * 0.015;
+
+          creatures.forEach(other => {
+            if (other.id === c.id) return;
+            if (c.behavior === 'greet' && c.partnerId === other.id) return;
+            const dx = c.x - other.x;
+            const dy = c.y - other.y;
+            const dist = Math.hypot(dx, dy);
+            const minDist = 86;
+            if (dist > 0 && dist < minDist) {
+              const push = (minDist - dist) * 0.008;
+              c.vx += (dx / dist) * push;
+              c.vy += (dy / dist) * push;
+            }
+          });
+
+          // Обновление физики каждого из 28 поведений
+          switch (c.behavior) {
+            case 'float': {
+              c.vx += Math.cos(c.phase * 0.6) * 0.006;
+              c.vy += Math.sin(c.phase * 0.8) * 0.006;
+              c.vx *= 0.96;
+              c.vy *= 0.96;
+              c.x += c.vx;
+              c.y += c.vy;
+              if (Math.abs(c.vx) > 0.08) c.facing = c.vx > 0 ? 1 : -1;
+              break;
+            }
+            case 'walk': {
+              c.legPhase += dt * 11;
+              const dx = c.walkTargetX - c.x;
+              const dy = c.walkTargetY - c.y;
+              const dist = Math.hypot(dx, dy);
+              if (dist > 10) {
+                c.facing = dx >= 0 ? 1 : -1;
+                c.vx += (dx / dist) * 0.08;
+                c.vy += (dy / dist) * 0.05;
+                c.vx *= 0.92;
+                c.vy *= 0.92;
+                c.x += c.vx;
+                c.y += c.vy;
+              } else {
+                c.walkTargetX = c.facing > 0
+                  ? Math.max(75, c.x - 140 - Math.random() * 120)
+                  : Math.min(width - 75, c.x + 140 + Math.random() * 120);
+              }
+              break;
+            }
+            case 'flutter': {
+              c.wingAngle = Math.sin(c.phase * 9.5) * 0.65;
+              c.vy += Math.sin(c.phase * 4) * 0.035 - 0.012;
+              c.vx += Math.cos(c.phase * 1.4) * 0.025;
+              c.vx *= 0.95;
+              c.vy *= 0.94;
+              c.x += c.vx;
+              c.y += c.vy;
+              if (Math.abs(c.vx) > 0.06) c.facing = c.vx > 0 ? 1 : -1;
+              break;
+            }
+            case 'hop': {
+              c.hopVelocity += 15 * dt;
+              c.hopOffset += c.hopVelocity;
+              if (c.hopOffset >= 0) {
+                c.hopOffset = 0;
+                c.hopVelocity = -3.8;
+                c.squashX = 1.2;
+                c.squashY = 0.8;
+                spawnPuff(c.x, c.y + c.radius, 3);
+              }
+              c.x += c.facing * 0.45;
+              break;
+            }
+            case 'sit':
+            case 'lie':
+            case 'peek':
+            case 'read':
+            case 'hug_self':
+            case 'crown': {
+              c.vx *= 0.85;
+              c.vy *= 0.85;
+              c.x += c.vx;
+              c.y += c.vy;
+              break;
+            }
+            case 'sleep': {
+              c.vx *= 0.88;
+              c.vy *= 0.88;
+              c.x += c.vx;
+              c.y += c.vy;
+              c.auxTimer -= dt;
+              if (c.auxTimer <= 0) {
+                spawnZzz(c.x, c.y);
+                c.auxTimer = 1.45;
+              }
+              break;
+            }
+            case 'greet': {
+              const partner = creatures.find(o => o.id === c.partnerId);
+              if (!partner) {
+                setBehavior(c, 'float');
+              } else {
+                const targetX = partner.x - c.facing * 64;
+                const targetY = partner.y;
+                c.vx += (targetX - c.x) * 0.025;
+                c.vy += (targetY - c.y) * 0.025;
+                c.vx *= 0.86;
+                c.vy *= 0.86;
+                c.x += c.vx;
+                c.y += c.vy;
+                c.facing = partner.x >= c.x ? 1 : -1;
+
+                if (Math.hypot(partner.x - c.x, partner.y - c.y) < 76 && Math.random() < 0.03 && c.id < partner.id) {
+                  spawnHeart((c.x + partner.x) * 0.5, Math.min(c.y, partner.y) - 18);
+                }
+              }
+              break;
+            }
+            case 'spin': {
+              c.spinAngle += dt * 7.5;
+              c.hopOffset = Math.sin(c.actionElapsed * 5) * -5;
+              c.auxTimer -= dt;
+              if (c.auxTimer <= 0) {
+                spawnSparkle(c.x, c.y, 1);
+                c.auxTimer = 0.25;
+              }
+              break;
+            }
+            case 'wave': {
+              c.spinAngle = Math.sin(c.actionElapsed * 5) * 0.08;
+              break;
+            }
+            case 'stretch': {
+              const stretchAmt = Math.sin(Math.min(1, c.actionElapsed / 2.6) * Math.PI);
+              c.squashY = 1 + stretchAmt * 0.26;
+              c.squashX = 1 - stretchAmt * 0.14;
+              c.hopOffset = -stretchAmt * 8;
+              break;
+            }
+            case 'dance': {
+              c.legPhase += dt * 13;
+              c.spinAngle = Math.sin(c.actionElapsed * 6.5) * 0.18;
+              c.hopOffset = -Math.abs(Math.sin(c.actionElapsed * 6.5)) * 7;
+              c.auxTimer -= dt;
+              if (c.auxTimer <= 0) {
+                spawnNote(c.x + (Math.random() - 0.5) * 24, c.y - 24, Math.random() < 0.5 ? '♪' : '♫');
+                c.auxTimer = 1.1;
+              }
+              break;
+            }
+            case 'bubble': {
+              c.auxTimer -= dt;
+              if (c.auxTimer <= 0) {
+                spawnBubble(c.x + c.facing * 26, c.y + 4);
+                c.auxTimer = 0.75;
+              }
+              break;
+            }
+            case 'meditate': {
+              c.hopOffset = -12 + Math.sin(c.actionElapsed * 2.2) * 4;
+              c.vx *= 0.85;
+              c.vy *= 0.85;
+              break;
+            }
+            case 'sneeze': {
+              if (c.actionElapsed < 1.3) {
+                // Вдох перед чихом: сжимается и чуть запрокидывается
+                const t = c.actionElapsed / 1.3;
+                c.squashX = 1 + t * 0.14;
+                c.squashY = 1 - t * 0.14;
+                c.spinAngle = -c.facing * t * 0.22;
+              } else if (c.auxTimer === 0) {
+                // Апчхи!
+                c.auxTimer = 1;
+                c.hopVelocity = -4.5;
+                c.spinAngle = c.facing * 0.28;
+                c.squashX = 0.84;
+                c.squashY = 1.22;
+                spawnPuff(c.x + c.facing * 26, c.y + 6, 8);
+                spawnSparkle(c.x + c.facing * 28, c.y + 4, 4);
+              } else {
+                c.hopVelocity += 16 * dt;
+                c.hopOffset = Math.min(0, c.hopOffset + c.hopVelocity);
+                c.spinAngle *= 0.9;
+              }
+              break;
+            }
+            case 'lookaround': {
+              c.facing = Math.sin(c.actionElapsed * 2.4) >= 0 ? 1 : -1;
+              break;
+            }
+            case 'wiggle': {
+              const w = Math.sin(c.actionElapsed * 14) * Math.exp(-c.actionElapsed * 0.35);
+              c.squashX = 1 + w * 0.22;
+              c.squashY = 1 - w * 0.22;
+              break;
+            }
+            case 'umbrella': {
+              c.vy += Math.sin(c.phase * 2.5) * 0.02 - 0.008;
+              c.vx += Math.cos(c.phase * 1.2) * 0.018;
+              c.vx *= 0.95;
+              c.vy *= 0.95;
+              c.x += c.vx;
+              c.y += c.vy;
+              c.spinAngle = Math.sin(c.actionElapsed * 2.5) * 0.1;
+              break;
+            }
+            case 'tea': {
+              c.auxTimer -= dt;
+              if (c.auxTimer <= 0) {
+                spawnPuff(c.x + c.facing * 22, c.y - 4, 1);
+                c.auxTimer = 0.65;
+              }
+              break;
+            }
+            case 'star_catch': {
+              if (c.starObj) {
+                if (!c.starObj.caught) {
+                  c.starObj.y += 42 * dt;
+                  if (c.starObj.y >= c.y - 16) {
+                    c.starObj.caught = true;
+                    c.hopVelocity = -3.8;
+                    spawnSparkle(c.starObj.x, c.starObj.y, 7);
+                  }
+                } else {
+                  c.starObj.x = c.x + c.facing * 24;
+                  c.starObj.y = c.y - 6 + c.hopOffset;
+                  c.hopVelocity += 15 * dt;
+                  c.hopOffset = Math.min(0, c.hopOffset + c.hopVelocity);
+                }
+              }
+              break;
+            }
+            case 'yawn': {
+              const yAmt = Math.sin(Math.min(1, c.actionElapsed / 3.2) * Math.PI);
+              c.squashY = 1 + yAmt * 0.12;
+              c.squashX = 1 - yAmt * 0.07;
+              break;
+            }
+            case 'flip': {
+              c.hopVelocity += 14 * dt;
+              c.hopOffset = Math.min(0, c.hopOffset + c.hopVelocity);
+              c.spinAngle = Math.min(Math.PI * 2, (c.actionElapsed / 1.1) * Math.PI * 2) * c.facing;
+              break;
+            }
+            case 'whistle': {
+              c.auxTimer -= dt;
+              if (c.auxTimer <= 0) {
+                spawnNote(c.x + c.facing * 20, c.y - 12, Math.random() < 0.5 ? '♫' : '♩');
+                c.auxTimer = 0.85;
+              }
+              break;
+            }
+            case 'roll': {
+              c.x += c.facing * 1.35;
+              c.spinAngle += c.facing * dt * 4.8;
+              if (c.x > width - 70) c.facing = -1;
+              if (c.x < 70) c.facing = 1;
+              break;
+            }
+          }
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+
+        const density = parseFloat(state.mistDensity || 0.65);
+        const theme = getActiveSpace().theme || 'default';
+        let mistRGB = '255, 255, 255';
+        if (theme === 'golden') mistRGB = '255, 248, 232';
+        if (theme === 'pink') mistRGB = '255, 244, 248';
+
+        mistClouds.slice(0, 6).forEach(m => {
+          const g = ctx.createRadialGradient(m.x, m.y, m.r * 0.1, m.x, m.y, m.r);
+          g.addColorStop(0, `rgba(${mistRGB}, ${m.alpha * density})`);
+          g.addColorStop(1, `rgba(${mistRGB}, 0)`);
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Частицы (пылинки, сердечки, мыльные пузыри, нотки, искры)
+        particles.forEach(p => {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          if (p.type === 'puff') {
+            ctx.fillStyle = `rgba(${mistRGB}, 0.9)`;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (p.type === 'sparkle') {
+            ctx.fillStyle = '#ffe58f';
+            ctx.translate(p.x, p.y);
+            ctx.beginPath();
+            ctx.moveTo(0, -p.r);
+            ctx.lineTo(p.r * 0.35, -p.r * 0.35);
+            ctx.lineTo(p.r, 0);
+            ctx.lineTo(p.r * 0.35, p.r * 0.35);
+            ctx.lineTo(0, p.r);
+            ctx.lineTo(-p.r * 0.35, p.r * 0.35);
+            ctx.lineTo(-p.r, 0);
+            ctx.lineTo(-p.r * 0.35, -p.r * 0.35);
+            ctx.closePath();
+            ctx.fill();
+          } else if (p.type === 'bubble') {
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)';
+            ctx.fillStyle = 'rgba(210, 238, 255, 0.25)';
+            ctx.lineWidth = 1.3;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+            ctx.beginPath();
+            ctx.arc(p.x - p.r * 0.3, p.y - p.r * 0.3, p.r * 0.24, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (p.type === 'note') {
+            ctx.font = '600 15px -apple-system, sans-serif';
+            ctx.fillStyle = '#738099';
+            ctx.fillText(p.symbol || '♪', p.x, p.y);
+          } else if (p.type === 'heart') {
+            ctx.fillStyle = '#f5b8c6';
+            ctx.strokeStyle = '#b06d7d';
+            ctx.lineWidth = 1.4;
+            ctx.translate(p.x, p.y);
+            ctx.beginPath();
+            ctx.moveTo(0, 5);
+            ctx.bezierCurveTo(-7, 1, -6, -5, -2.5, -5);
+            ctx.bezierCurveTo(-0.8, -5, 0, -3.5, 0, -3.5);
+            ctx.bezierCurveTo(0, -3.5, 0.8, -5, 2.5, -5);
+            ctx.bezierCurveTo(6, -5, 7, 1, 0, 5);
+            ctx.fill();
+            ctx.stroke();
+          }
+          ctx.restore();
+        });
+
+        // Рукопожатия
+        creatures.forEach(c => {
+          if (c.behavior === 'greet' && c.partnerId) {
+            const partner = creatures.find(o => o.id === c.partnerId);
+            if (partner && c.id < partner.id) {
+              const dist = Math.hypot(partner.x - c.x, partner.y - c.y);
+              if (dist < 95) {
+                const midX = (c.x + partner.x) * 0.5;
+                const midY = (c.y + partner.y) * 0.5 + 6 + Math.sin(c.phase * 6) * 2.5;
+                ctx.save();
+                ctx.strokeStyle = 'rgba(110, 118, 134, 0.65)';
+                ctx.lineWidth = 3.5;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(c.x + c.facing * 24, c.y + 4);
+                ctx.quadraticCurveTo(midX, midY + 4, midX, midY);
+                ctx.moveTo(partner.x + partner.facing * 24, partner.y + 4);
+                ctx.quadraticCurveTo(midX, midY + 4, midX, midY);
+                ctx.stroke();
+                ctx.restore();
+              }
+            }
+          }
+        });
+
+        creatures.forEach(c => drawCreature(c));
+
+        zzzParticles.forEach(z => {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, z.alpha);
+          ctx.font = `600 ${Math.round(z.size)}px -apple-system, sans-serif`;
+          ctx.fillStyle = '#7c8596';
+          ctx.fillText('z', z.x, z.y);
+          ctx.restore();
+        });
+
+        mistClouds.slice(6).forEach(m => {
+          const g = ctx.createRadialGradient(m.x, m.y, m.r * 0.05, m.x, m.y, m.r);
+          g.addColorStop(0, `rgba(${mistRGB}, ${m.alpha * density * 0.55})`);
+          g.addColorStop(1, `rgba(${mistRGB}, 0)`);
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+
+      function drawCreature(c) {
+        const floatBob = (c.behavior === 'float' || c.behavior === 'sleep' || c.behavior === 'crown')
+          ? Math.sin(c.phase) * 4.5
+          : 0;
+        const drawX = c.x;
+        const drawY = c.y + floatBob + c.hopOffset;
+        const r = c.radius;
+        const lieAngle = c.behavior === 'lie' ? c.facing * 0.36 : 0;
+        const lieOffsetY = c.behavior === 'lie' ? 6 : 0;
+        const totalRotation = lieAngle + c.spinAngle;
+
+        ctx.save();
+        ctx.translate(drawX, drawY);
+
+        // Свечение вокруг существа (усиливается при медитации)
+        const auraScale = c.behavior === 'meditate' ? 2.35 : 1.9;
+        const aura = ctx.createRadialGradient(0, 0, r * 0.4, 0, 0, r * auraScale);
+        if (c.behavior === 'meditate') {
+          aura.addColorStop(0, 'rgba(255, 246, 205, 0.85)');
+          aura.addColorStop(0.55, 'rgba(255, 255, 255, 0.45)');
+          aura.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        } else {
+          aura.addColorStop(0, 'rgba(255, 255, 255, 0.72)');
+          aura.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        }
+        ctx.fillStyle = aura;
+        ctx.beginPath();
+        ctx.arc(0, 0, r * auraScale, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Орбитальное колечко, если внутри мысли живут подмысли
+        if (c.hasChildren) {
+          const currentTheme = getActiveSpace().theme || 'default';
+          let orbitColor = 'rgba(95, 108, 132, 0.58)';
+          let orbitGlow = 'rgba(95, 108, 132, 0.28)';
+          let satelliteFill = 'rgba(82, 95, 118, 0.88)';
+          if (currentTheme === 'golden') {
+            orbitColor = 'rgba(138, 108, 68, 0.62)';
+            orbitGlow = 'rgba(138, 108, 68, 0.28)';
+            satelliteFill = 'rgba(122, 92, 54, 0.9)';
+          } else if (currentTheme === 'pink') {
+            orbitColor = 'rgba(145, 92, 115, 0.62)';
+            orbitGlow = 'rgba(145, 92, 115, 0.28)';
+            satelliteFill = 'rgba(128, 76, 99, 0.9)';
+          }
+
+          ctx.save();
+          ctx.rotate(c.phase * 0.22);
+          ctx.shadowColor = orbitGlow;
+          ctx.shadowBlur = 7;
+          ctx.strokeStyle = orbitColor;
+          ctx.lineWidth = 2.2;
+          ctx.lineCap = 'round';
+          ctx.setLineDash([5, 5]);
+          ctx.beginPath();
+          ctx.arc(0, 0, r + 8, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.setLineDash([]);
+          ctx.fillStyle = satelliteFill;
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.arc(r + 8, 0, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Тень на полу при наземных действиях
+        if (['walk', 'hop', 'sit', 'lie', 'dance', 'roll', 'flip'].includes(c.behavior)) {
+          const shadowY = r + 10 - c.hopOffset;
+          const shadowScale = Math.max(0.42, 1 + c.hopOffset / 90);
+          ctx.fillStyle = 'rgba(90, 98, 114, 0.12)';
+          ctx.beginPath();
+          ctx.ellipse(0, shadowY, r * 0.75 * shadowScale, 5 * shadowScale, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        if (c.behavior === 'lie') {
+          ctx.rotate(lieAngle);
+          ctx.translate(0, lieOffsetY);
+        } else if (c.spinAngle !== 0) {
+          ctx.rotate(c.spinAngle);
+        }
+
+        // Крылышки при порхании
+        if (c.behavior === 'flutter') {
+          drawWings(c.wingAngle, r);
+        }
+
+        // Зонтик над головой
+        if (c.behavior === 'umbrella') {
+          drawUmbrella(r, c.facing);
+        }
+
+        // Золотой нимб при медитации
+        if (c.behavior === 'meditate') {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(232, 194, 98, 0.85)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.ellipse(0, -r - 11, 14, 3.8, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Золотая корона
+        if (c.behavior === 'crown') {
+          drawCrown(r);
+        }
+
+        // Ножки
+        if (c.behavior === 'walk' || c.behavior === 'dance') {
+          drawWalkingLegs(c.legPhase, c.facing, r);
+        } else if (c.behavior === 'hop') {
+          drawHopLegs(r);
+        } else if (c.behavior === 'sit' || c.behavior === 'meditate') {
+          drawSittingLegs(c.facing, r);
+        }
+
+        // Тело
+        ctx.save();
+        ctx.scale(c.squashX, c.squashY);
+
+        const bodyGrad = ctx.createRadialGradient(-r * 0.3, -r * 0.35, r * 0.15, 0, 0, r);
+        bodyGrad.addColorStop(0, 'rgba(255, 255, 255, 0.98)');
+        bodyGrad.addColorStop(0.75, 'rgba(247, 248, 251, 0.92)');
+        bodyGrad.addColorStop(1, 'rgba(232, 236, 243, 0.88)');
+
+        ctx.fillStyle = bodyGrad;
+        ctx.shadowColor = 'rgba(70, 78, 94, 0.14)';
+        ctx.shadowBlur = 16;
+        ctx.shadowOffsetY = 6;
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.shadowColor = 'transparent';
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        drawFace(c, r);
+
+        ctx.restore();
+
+        // Аксессуары и лапки поверх тела
+        drawBehaviorAccessories(c, r);
+
+        ctx.restore();
+
+        // Падающая звёздочка для star_catch
+        if (c.behavior === 'star_catch' && c.starObj) {
+          drawFallingStar(c.starObj.x, c.starObj.y, c.phase);
+        }
+
+        // Синхронизация DOM-иконки
+        if (c.domEl) {
+          const emojiY = drawY + lieOffsetY - 4 * c.squashY;
+          c.domEl.style.transform = `translate3d(${drawX.toFixed(1)}px, ${emojiY.toFixed(1)}px, 0) rotate(${totalRotation.toFixed(3)}rad) scale(${c.squashX.toFixed(3)}, ${c.squashY.toFixed(3)})`;
+        }
+      }
+
+      function drawBehaviorAccessories(c, r) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(110, 118, 134, 0.72)';
+        ctx.lineWidth = 3;
+        ctx.lineCap = 'round';
+
+        if (c.behavior === 'lie') {
+          ctx.beginPath();
+          ctx.moveTo(c.facing * (r - 4), 10);
+          ctx.quadraticCurveTo(c.facing * (r + 8), 16, c.facing * (r - 2), 20);
+          ctx.stroke();
+        } else if (c.behavior === 'wave') {
+          const waveSwing = Math.sin(c.actionElapsed * 10) * 0.45;
+          ctx.save();
+          ctx.translate(c.facing * (r - 2), 2);
+          ctx.rotate(c.facing * (-0.7 + waveSwing));
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(c.facing * 14, -10);
+          ctx.stroke();
+          ctx.restore();
+        } else if (c.behavior === 'peek') {
+          // Лапки закрывают глазки и потом раздвигаются
+          const openRatio = Math.max(0, Math.sin(c.actionElapsed * 1.6));
+          const spread = openRatio * 10;
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.96)';
+          ctx.strokeStyle = 'rgba(145, 154, 170, 0.7)';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.ellipse(-7 - spread, 15, 6.5, 4.5, -0.2, 0, Math.PI * 2);
+          ctx.ellipse(7 + spread, 15, 6.5, 4.5, 0.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        } else if (c.behavior === 'stretch') {
+          // Обе лапки тянутся вверх
+          ctx.beginPath();
+          ctx.moveTo(-r + 5, -6);
+          ctx.lineTo(-r - 5, -22);
+          ctx.moveTo(r - 5, -6);
+          ctx.lineTo(r + 5, -22);
+          ctx.stroke();
+        } else if (c.behavior === 'bubble') {
+          // Палочка для мыльных пузырей
+          const px = c.facing * (r + 2);
+          ctx.beginPath();
+          ctx.moveTo(c.facing * (r - 4), 8);
+          ctx.lineTo(px + c.facing * 8, 4);
+          ctx.stroke();
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.arc(px + c.facing * 12, 3, 4.5, 0, Math.PI * 2);
+          ctx.stroke();
+        } else if (c.behavior === 'read') {
+          // Маленькая раскрытая книжка в лапках
+          ctx.save();
+          ctx.translate(c.facing * 4, 16);
+          ctx.fillStyle = '#fffdf8';
+          ctx.strokeStyle = '#7d899e';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(0, -5);
+          ctx.quadraticCurveTo(-8, -7, -13, -4);
+          ctx.lineTo(-13, 7);
+          ctx.quadraticCurveTo(-8, 4, 0, 7);
+          ctx.quadraticCurveTo(8, 4, 13, 7);
+          ctx.lineTo(13, -4);
+          ctx.quadraticCurveTo(8, -7, 0, -5);
+          ctx.fill();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(0, -5);
+          ctx.lineTo(0, 7);
+          ctx.stroke();
+          ctx.restore();
+        } else if (c.behavior === 'tea') {
+          // Чашечка тёплого чая
+          ctx.save();
+          ctx.translate(c.facing * (r - 2), 10);
+          ctx.fillStyle = '#ffffff';
+          ctx.strokeStyle = '#7f8c9e';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(0, 0, 6.5, 0, Math.PI);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        } else if (c.behavior === 'yawn') {
+          // Лапка прикрывает зевающий ротик
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+          ctx.strokeStyle = 'rgba(130, 140, 156, 0.7)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(c.facing * 2, 21, 5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        } else if (c.behavior === 'hug_self') {
+          // Обнимает себя лапками
+          ctx.beginPath();
+          ctx.moveTo(-r + 3, 6);
+          ctx.quadraticCurveTo(-4, 14, 6, 11);
+          ctx.moveTo(r - 3, 6);
+          ctx.quadraticCurveTo(4, 14, -6, 11);
+          ctx.stroke();
+        }
+
+        ctx.restore();
+      }
+
+      function drawUmbrella(r, facing) {
+        ctx.save();
+        ctx.strokeStyle = '#8b98ad';
+        ctx.lineWidth = 2;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(facing * 12, 8);
+        ctx.lineTo(facing * 12, -r - 22);
+        ctx.arc(facing * 9, -r - 22, 3, 0, Math.PI, true);
+        ctx.stroke();
+
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+        ctx.strokeStyle = 'rgba(165, 178, 198, 0.85)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(facing * 12, -r - 16, 22, Math.PI, 0);
+        ctx.quadraticCurveTo(facing * 23, -r - 19, facing * 12, -r - 16);
+        ctx.quadraticCurveTo(facing * 1, -r - 19, facing * 12 - 22, -r - 16);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawCrown(r) {
+        ctx.save();
+        ctx.translate(0, -r - 4);
+        ctx.fillStyle = '#ffe38f';
+        ctx.strokeStyle = '#cfa244';
+        ctx.lineWidth = 1.4;
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-10, 2);
+        ctx.lineTo(-11, -8);
+        ctx.lineTo(-4, -3);
+        ctx.lineTo(0, -10);
+        ctx.lineTo(4, -3);
+        ctx.lineTo(11, -8);
+        ctx.lineTo(10, 2);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawFallingStar(x, y, phase) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(phase * 1.5);
+        ctx.fillStyle = '#ffe694';
+        ctx.strokeStyle = '#d1a341';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        for (let i = 0; i < 5; i++) {
+          const a1 = (i * Math.PI * 2) / 5 - Math.PI / 2;
+          const a2 = a1 + Math.PI / 5;
+          ctx.lineTo(Math.cos(a1) * 8, Math.sin(a1) * 8);
+          ctx.lineTo(Math.cos(a2) * 3.5, Math.sin(a2) * 3.5);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawWings(angle, r) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.84)';
+        ctx.strokeStyle = 'rgba(205, 212, 224, 0.8)';
+        ctx.lineWidth = 1.4;
+
+        ctx.save();
+        ctx.translate(-r + 4, -2);
+        ctx.rotate(angle);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.bezierCurveTo(-22, -16, -28, 2, -14, 10);
+        ctx.bezierCurveTo(-22, 16, -12, 24, 0, 12);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.save();
+        ctx.translate(r - 4, -2);
+        ctx.rotate(-angle);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.bezierCurveTo(22, -16, 28, 2, 14, 10);
+        ctx.bezierCurveTo(22, 16, 12, 24, 0, 12);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.restore();
+      }
+
+      function drawWalkingLegs(phase, facing, r) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(105, 113, 128, 0.72)';
+        ctx.lineWidth = 3;
+        ctx.lineCap = 'round';
+
+        const swing1 = Math.sin(phase) * 7;
+        const swing2 = Math.sin(phase + Math.PI) * 7;
+
+        ctx.beginPath();
+        ctx.moveTo(-8, r - 3);
+        ctx.lineTo(-8 + swing1, r + 10);
+        ctx.lineTo(-8 + swing1 + facing * 4, r + 10);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(8, r - 3);
+        ctx.lineTo(8 + swing2, r + 10);
+        ctx.lineTo(8 + swing2 + facing * 4, r + 10);
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      function drawHopLegs(r) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(105, 113, 128, 0.72)';
+        ctx.lineWidth = 3;
+        ctx.lineCap = 'round';
+
+        ctx.beginPath();
+        ctx.moveTo(-9, r - 3);
+        ctx.lineTo(-11, r + 9);
+        ctx.lineTo(-15, r + 9);
+        ctx.moveTo(9, r - 3);
+        ctx.lineTo(11, r + 9);
+        ctx.lineTo(15, r + 9);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawSittingLegs(facing, r) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(105, 113, 128, 0.72)';
+        ctx.lineWidth = 3;
+        ctx.lineCap = 'round';
+
+        ctx.beginPath();
+        ctx.moveTo(-7, r - 3);
+        ctx.lineTo(-7 + facing * 12, r + 6);
+        ctx.moveTo(7, r - 3);
+        ctx.lineTo(7 + facing * 12, r + 6);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawFace(c, r) {
+        ctx.save();
+        const lookX = c.facing * 2.5;
+        const eyeY = 16;
+
+        ctx.strokeStyle = 'rgba(88, 96, 112, 0.78)';
+        ctx.fillStyle = 'rgba(88, 96, 112, 0.78)';
+        ctx.lineWidth = 1.7;
+        ctx.lineCap = 'round';
+
+        if (['sleep', 'lie', 'meditate', 'yawn', 'hug_self'].includes(c.behavior)) {
+          // Закрытые спокойные глазки
+          ctx.beginPath();
+          ctx.arc(-7 + lookX, eyeY, 2.6, 0.15 * Math.PI, 0.85 * Math.PI);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(7 + lookX, eyeY, 2.6, 0.15 * Math.PI, 0.85 * Math.PI);
+          ctx.stroke();
+        } else if (c.behavior === 'sneeze' && c.actionElapsed >= 1.3) {
+          // Зажмуренные > < глазки после чиха
+          ctx.beginPath();
+          ctx.moveTo(-9 + lookX, eyeY - 2);
+          ctx.lineTo(-5 + lookX, eyeY);
+          ctx.lineTo(-9 + lookX, eyeY + 2);
+          ctx.moveTo(9 + lookX, eyeY - 2);
+          ctx.lineTo(5 + lookX, eyeY);
+          ctx.lineTo(9 + lookX, eyeY + 2);
+          ctx.stroke();
+        } else if (['hop', 'greet', 'flutter', 'dance', 'crown', 'wave', 'star_catch'].includes(c.behavior)) {
+          // Радостные дуги ^_^
+          ctx.beginPath();
+          ctx.arc(-7 + lookX, eyeY + 1, 2.6, 1.15 * Math.PI, 1.85 * Math.PI);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(7 + lookX, eyeY + 1, 2.6, 1.15 * Math.PI, 1.85 * Math.PI);
+          ctx.stroke();
+        } else {
+          // Обычные глазки-точки
+          ctx.beginPath();
+          ctx.arc(-7 + lookX, eyeY, 1.8, 0, Math.PI * 2);
+          ctx.arc(7 + lookX, eyeY, 1.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Ротик для свиста или пузырей (маленькое «о»)
+        if (c.behavior === 'bubble' || c.behavior === 'whistle') {
+          ctx.beginPath();
+          ctx.arc(lookX, eyeY + 4, 1.6, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Румянец (ярче при объятиях и танце)
+        const blushAlpha = (c.behavior === 'hug_self' || c.behavior === 'dance') ? 0.65 : 0.42;
+        ctx.fillStyle = `rgba(238, 165, 178, ${blushAlpha})`;
+        ctx.beginPath();
+        ctx.ellipse(-11 + lookX, eyeY + 2.5, 3, 1.8, 0, 0, Math.PI * 2);
+        ctx.ellipse(11 + lookX, eyeY + 2.5, 3, 1.8, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      function loop(now) {
+        update(now);
+        draw();
+        requestAnimationFrame(loop);
+      }
+
+      function getPointerPos(e) {
+        if (e.touches && e.touches.length > 0) {
+          return { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        }
+        return { x: e.clientX, y: e.clientY };
+      }
+
+      function hitTestCreature(x, y) {
+        for (let i = creatures.length - 1; i >= 0; i--) {
+          const c = creatures[i];
+          if (Math.hypot(x - c.x, y - c.y) <= c.radius + 10) {
+            return c;
+          }
+        }
+        return null;
+      }
+
+      function onPointerDown(e) {
+        const pos = getPointerPos(e);
+        pointerDownPos = pos;
+        wasDragged = false;
+        const hit = hitTestCreature(pos.x, pos.y);
+        if (hit) {
+          dragCreature = hit;
+          dragOffsetX = pos.x - hit.x;
+          dragOffsetY = pos.y - hit.y;
+        }
+      }
+
+      function onPointerMove(e) {
+        if (!dragCreature) return;
+        const pos = getPointerPos(e);
+        if (pointerDownPos && Math.hypot(pos.x - pointerDownPos.x, pos.y - pointerDownPos.y) > 6) {
+          wasDragged = true;
+        }
+        dragCreature.x = Math.max(55, Math.min(width - 55, pos.x - dragOffsetX));
+        dragCreature.y = Math.max(136, Math.min(height - 115, pos.y - dragOffsetY));
+      }
+
+      function onPointerUp() {
+        if (dragCreature) {
+          if (!wasDragged) {
+            const now = Date.now();
+            if (lastTapCreatureId === dragCreature.id && now - lastTapTime < 320) {
+              lastTapTime = 0;
+              lastTapCreatureId = null;
+              enterThoughtWorld(dragCreature.id);
+            } else {
+              lastTapTime = now;
+              lastTapCreatureId = dragCreature.id;
+              openViewModal(dragCreature.id);
+            }
+          } else {
+            setBehavior(dragCreature, 'hop', 2.0);
+          }
+          dragCreature = null;
+        }
+        pointerDownPos = null;
+      }
+
+      canvas.addEventListener('mousedown', onPointerDown);
+      window.addEventListener('mousemove', onPointerMove);
+      window.addEventListener('mouseup', onPointerUp);
+
+      canvas.addEventListener('touchstart', onPointerDown, { passive: true });
+      window.addEventListener('touchmove', onPointerMove, { passive: true });
+      window.addEventListener('touchend', onPointerUp);
+
+      // Двухстрочная верхняя панель:
+      // Строка 1 (#spacesNav): кнопки пространств (1, 2, +) или кнопка «←»
+      // Строка 2 (#worldTitleRow): отдельное облачко с названием текущего пространства или внутреннего мира
+      function renderTopNav() {
+        const nav = document.getElementById('spacesNav');
+        const titleRow = document.getElementById('worldTitleRow');
+        nav.innerHTML = '';
+        titleRow.innerHTML = '';
+
+        const { space, parentThought } = getCurrentLevelContext();
+
+        if (parentThought) {
+          // Строка 1: только кнопка «←» слева (и шестерёнка справа)
+          const backBtn = document.createElement('button');
+          backBtn.className = 'pill-btn back-arrow-btn';
+          backBtn.title = 'Назад';
+          backBtn.setAttribute('aria-label', 'Назад');
+          backBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>`;
+          backBtn.addEventListener('click', exitThoughtWorld);
+          nav.appendChild(backBtn);
+
+          // Строка 2: отдельное облачко с иконкой и названием внутреннего мира
+          const cloudPill = document.createElement('button');
+          cloudPill.className = 'world-cloud';
+          cloudPill.title = 'Переименовать или изменить мир';
+
+          const iconSpan = document.createElement('span');
+          iconSpan.className = 'world-cloud-icon';
+          renderIconToElement(iconSpan, parentThought.icon);
+
+          const nameSpan = document.createElement('span');
+          nameSpan.className = 'world-cloud-name';
+          nameSpan.textContent = parentThought.title;
+
+          cloudPill.appendChild(iconSpan);
+          cloudPill.appendChild(nameSpan);
+          cloudPill.addEventListener('click', () => openEditModal(parentThought.id, true));
+          titleRow.appendChild(cloudPill);
+          return;
+        }
+
+        // На верхнем уровне: Строка 1 — компактные номера пространств (1, 2, 3...) и кнопка «+»
+        state.spaces.forEach((sp, idx) => {
+          const btn = document.createElement('button');
+          btn.className = 'pill-btn' + (sp.id === state.activeSpaceId ? ' active' : '');
+          btn.textContent = String(idx + 1);
+          btn.title = (sp.name || '').trim() || `Пространство ${idx + 1}`;
+          btn.addEventListener('click', () => {
+            state.activeSpaceId = sp.id;
+            worldPath = [];
+            saveState();
+            applyTheme();
+            renderTopNav();
+            syncCreatures();
+          });
+          nav.appendChild(btn);
+        });
+
+        const addSpaceBtn = document.createElement('button');
+        addSpaceBtn.className = 'pill-btn add-space-btn';
+        addSpaceBtn.textContent = '+';
+        addSpaceBtn.title = 'Новое пространство';
+        addSpaceBtn.setAttribute('aria-label', 'Новое пространство');
+        addSpaceBtn.addEventListener('click', () => {
+          const newId = 'space_' + Date.now();
+          state.spaces.push({
+            id: newId,
+            name: '',
+            theme: getActiveSpace().theme || 'default',
+            thoughts: []
+          });
+          state.activeSpaceId = newId;
+          worldPath = [];
+          saveState();
+          applyTheme();
+          renderTopNav();
+          syncCreatures();
+          requestAnimationFrame(() => {
+            nav.scrollLeft = nav.scrollWidth;
+          });
+        });
+        nav.appendChild(addSpaceBtn);
+
+        // Строка 2 на верхнем уровне: облачко с названием текущего пространства (если задано)
+        const spaceTitle = (space.name || '').trim();
+        if (spaceTitle) {
+          const spaceCloud = document.createElement('button');
+          spaceCloud.className = 'world-cloud';
+          spaceCloud.title = 'Переименовать пространство';
+
+          const nameSpan = document.createElement('span');
+          nameSpan.className = 'world-cloud-name';
+          nameSpan.textContent = spaceTitle;
+
+          spaceCloud.appendChild(nameSpan);
+          spaceCloud.addEventListener('click', () => {
+            applyTheme();
+            spaceNameInput.value = space.name || '';
+            document.getElementById('mistDensityRange').value = state.mistDensity || 0.65;
+            settingsModal.classList.add('open');
+          });
+          titleRow.appendChild(spaceCloud);
+        }
+      }
+
+      function applyTheme() {
+        const space = getActiveSpace();
+        const theme = space.theme || 'default';
+        document.body.setAttribute('data-theme', theme);
+
+        document.querySelectorAll('.theme-card').forEach(card => {
+          card.classList.toggle('active', card.dataset.themeVal === theme);
+        });
+
+        const delSpaceBtn = document.getElementById('deleteSpaceBtn');
+        delSpaceBtn.style.display = (state.spaces.length > 1 && worldPath.length === 0) ? 'block' : 'none';
+      }
+
+      const customEmojiInput = document.getElementById('customEmojiInput');
+      const emojiTabsEl = document.getElementById('emojiTabs');
+      const emojiGridEl = document.getElementById('emojiGrid');
+
+      function renderStickerPicker() {
+        emojiTabsEl.innerHTML = '';
+        STICKER_CATEGORIES.forEach((cat, idx) => {
+          const tab = document.createElement('button');
+          tab.type = 'button';
+          tab.className = 'emoji-tab' + (idx === selectedCategoryIndex ? ' active' : '');
+          tab.textContent = cat.name;
+          tab.addEventListener('click', () => {
+            selectedCategoryIndex = idx;
+            renderStickerPicker();
+          });
+          emojiTabsEl.appendChild(tab);
+        });
+
+        emojiGridEl.innerHTML = '';
+        const currentCategory = STICKER_CATEGORIES[selectedCategoryIndex] || STICKER_CATEGORIES[0];
+        currentCategory.items.forEach(item => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'sticker-option' + (item.id === selectedIcon ? ' selected' : '');
+          btn.innerHTML = `${item.svg}<span class="sticker-option-label">${item.label}</span>`;
+          btn.addEventListener('click', () => {
+            selectedIcon = item.id;
+            customEmojiInput.value = '';
+            renderStickerPicker();
+          });
+          emojiGridEl.appendChild(btn);
+        });
+      }
+
+      customEmojiInput.addEventListener('input', () => {
+        const picked = extractFirstEmoji(customEmojiInput.value);
+        if (picked) {
+          selectedIcon = picked;
+          customEmojiInput.value = picked;
+          renderStickerPicker();
+        }
+      });
+
+      const editModal = document.getElementById('editModal');
+      const viewModal = document.getElementById('viewModal');
+      const settingsModal = document.getElementById('settingsModal');
+      const thoughtTitleInput = document.getElementById('thoughtTitleInput');
+      const thoughtInput = document.getElementById('thoughtInput');
+      const spaceNameInput = document.getElementById('spaceNameInput');
+
+      function closeAllModals() {
+        editModal.classList.remove('open');
+        viewModal.classList.remove('open');
+        settingsModal.classList.remove('open');
+        resetViewportScale();
+      }
+
+      function findThoughtAnywhere(thoughtId) {
+        const { thoughts, parentThought } = getCurrentLevelContext();
+        const inCurrent = thoughts.find(item => item.id === thoughtId);
+        if (inCurrent) return inCurrent;
+        if (parentThought && parentThought.id === thoughtId) return parentThought;
+        return null;
+      }
+
+      function openCreateModal() {
+        editingThoughtId = null;
+        selectedCategoryIndex = 0;
+        const defaultItems = STICKER_CATEGORIES[0].items;
+        selectedIcon = defaultItems[Math.floor(Math.random() * defaultItems.length)].id;
+        customEmojiInput.value = '';
+        document.getElementById('editModalTitle').textContent = 'Новая мысль';
+        document.getElementById('saveThoughtBtn').textContent = 'Отпустить в туман';
+        thoughtTitleInput.value = '';
+        thoughtInput.value = '';
+        renderStickerPicker();
+        editModal.classList.add('open');
+      }
+
+      function openEditModal(thoughtId, isWorldHeader = false) {
+        const t = findThoughtAnywhere(thoughtId);
+        if (!t) return;
+        editingThoughtId = t.id;
+        selectedIcon = t.icon || 'sticker:sprout';
+
+        const foundCatIdx = STICKER_CATEGORIES.findIndex(c => c.items.some(it => it.id === selectedIcon));
+        if (foundCatIdx !== -1) {
+          selectedCategoryIndex = foundCatIdx;
+          customEmojiInput.value = '';
+        } else {
+          selectedCategoryIndex = 0;
+          customEmojiInput.value = selectedIcon;
+        }
+
+        document.getElementById('editModalTitle').textContent = isWorldHeader ? 'Изменить мир' : 'Изменить мысль';
+        document.getElementById('saveThoughtBtn').textContent = 'Сохранить';
+        thoughtTitleInput.value = t.title || '';
+        thoughtInput.value = t.text || '';
+        renderStickerPicker();
+        viewModal.classList.remove('open');
+        editModal.classList.add('open');
+      }
+
+      function openViewModal(thoughtId) {
+        const t = findThoughtAnywhere(thoughtId);
+        if (!t) return;
+        viewingThoughtId = t.id;
+
+        renderIconToElement(document.getElementById('viewEmoji'), t.icon);
+        document.getElementById('viewTitle').textContent = t.title || 'Мысль';
+        document.getElementById('viewText').textContent = t.text || '';
+
+        const subCount = Array.isArray(t.children) ? t.children.length : 0;
+        const badge = document.getElementById('diveCountBadge');
+        if (subCount > 0) {
+          badge.textContent = String(subCount);
+          badge.style.display = 'inline-block';
+        } else {
+          badge.style.display = 'none';
+        }
+
+        viewModal.classList.add('open');
+      }
+
+      document.getElementById('addThoughtBtn').addEventListener('click', openCreateModal);
+      document.getElementById('closeEditModal').addEventListener('click', closeAllModals);
+      document.getElementById('closeViewModal').addEventListener('click', closeAllModals);
+
+      document.getElementById('settingsBtn').addEventListener('click', () => {
+        const space = getActiveSpace();
+        applyTheme();
+        spaceNameInput.value = space.name || '';
+        document.getElementById('mistDensityRange').value = state.mistDensity || 0.65;
+        settingsModal.classList.add('open');
+      });
+      document.getElementById('closeSettingsModal').addEventListener('click', closeAllModals);
+
+      [editModal, viewModal, settingsModal].forEach(modal => {
+        modal.addEventListener('click', e => {
+          if (e.target === modal) closeAllModals();
+        });
+      });
+
+      document.getElementById('saveThoughtBtn').addEventListener('click', () => {
+        const rawTitle = thoughtTitleInput.value.trim();
+        const rawText = thoughtInput.value.trim();
+        if (!rawTitle && !rawText) {
+          thoughtTitleInput.focus();
+          return;
+        }
+
+        const finalTitle = rawTitle || rawText.split('\n')[0].slice(0, 36);
+        const finalNote = rawTitle ? rawText : (rawText === finalTitle ? '' : rawText);
+
+        const customPicked = extractFirstEmoji(customEmojiInput.value);
+        const finalIcon = customPicked || selectedIcon || 'sticker:sprout';
+
+        const { thoughts } = getCurrentLevelContext();
+        if (editingThoughtId) {
+          const existing = findThoughtAnywhere(editingThoughtId);
+          if (existing) {
+            existing.icon = finalIcon;
+            existing.title = finalTitle;
+            existing.text = finalNote;
+          }
+        } else {
+          thoughts.push({
+            id: 't_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            icon: finalIcon,
+            title: finalTitle,
+            text: finalNote,
+            children: []
+          });
+        }
+        saveState();
+        renderTopNav();
+        syncCreatures();
+        closeAllModals();
+      });
+
+      document.getElementById('diveWorldBtn').addEventListener('click', () => {
+        if (viewingThoughtId) {
+          enterThoughtWorld(viewingThoughtId);
+        }
+      });
+
+      document.getElementById('editThoughtBtn').addEventListener('click', () => {
+        if (viewingThoughtId) openEditModal(viewingThoughtId, false);
+      });
+
+      document.getElementById('deleteThoughtBtn').addEventListener('click', () => {
+        const ctxLevel = getCurrentLevelContext();
+        const c = creatures.find(item => item.id === viewingThoughtId);
+        if (c) spawnPuff(c.x, c.y, 10);
+
+        const idx = ctxLevel.thoughts.findIndex(t => t.id === viewingThoughtId);
+        if (idx !== -1) {
+          ctxLevel.thoughts.splice(idx, 1);
+        }
+        saveState();
+        syncCreatures();
+        closeAllModals();
+      });
+
+      spaceNameInput.addEventListener('input', () => {
+        const space = getActiveSpace();
+        space.name = spaceNameInput.value.trim();
+        saveState();
+        renderTopNav();
+      });
+
+      document.querySelectorAll('.theme-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const space = getActiveSpace();
+          space.theme = card.dataset.themeVal;
+          saveState();
+          applyTheme();
+        });
+      });
+
+      document.getElementById('mistDensityRange').addEventListener('input', e => {
+        state.mistDensity = parseFloat(e.target.value);
+        saveState();
+      });
+
+      document.getElementById('allWalkBtn').addEventListener('click', () => {
+        creatures.forEach(c => setBehavior(c, 'walk', 5.0));
+        closeAllModals();
+      });
+
+      document.getElementById('allGreetBtn').addEventListener('click', () => {
+        for (let i = 0; i + 1 < creatures.length; i += 2) {
+          startGreeting(creatures[i], creatures[i + 1]);
+        }
+        closeAllModals();
+      });
+
+      document.getElementById('deleteSpaceBtn').addEventListener('click', () => {
+        if (state.spaces.length <= 1 || worldPath.length > 0) return;
+        state.spaces = state.spaces.filter(s => s.id !== state.activeSpaceId);
+        state.activeSpaceId = state.spaces[0].id;
+        worldPath = [];
+        saveState();
+        applyTheme();
+        renderTopNav();
+        syncCreatures();
+        closeAllModals();
+      });
+
+      applyTheme();
+      renderTopNav();
+      syncCreatures();
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>
