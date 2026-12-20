@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Мысли и шалости" />
+  <meta name="application-name" content="Мысли и шалости" />
+  <meta name="theme-color" id="metaThemeColor" content="#d6dfec" />
+  <title>Мысли и шалости</title>
+  <link rel="icon" id="dynamicFavicon" type="image/png" />
+  <link rel="apple-touch-icon" id="dynamicAppleIcon" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-mode="day" data-theme="morning">
+  <canvas id="mistCanvas"></canvas>
+  <div id="stickerOverlay"></div>
+
+  <!-- Индикатор свайпа слева направо -->
+  <div class="edge-swipe-indicator" id="edgeSwipeIndicator" aria-hidden="true">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="19" y1="12" x2="5" y2="12"></line>
+      <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+  </div>
+
+  <!-- Кнопка выхода из Дзен-режима -->
+  <button type="button" class="zen-exit-btn" id="zenExitBtn" aria-label="Показать интерфейс">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+      <circle cx="12" cy="12" r="3"></circle>
+    </svg>
+  </button>
+
+  <!-- Воздушная однострочная верхняя панель -->
+  <header class="top-header top-header-clean" id="topHeader">
+    <div class="top-bar-single">
+      <div class="top-left-slot">
+        <button type="button" class="glass-circle-btn hud-icon-btn" id="worldBackBtn" aria-label="Назад" style="display: none;">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </button>
+        <button type="button" class="glass-circle-btn hud-icon-btn" id="openFriendsBtn" aria-label="Друзья и входящие">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span class="friends-badge-dot" id="friendsBadgeDot"></span>
+        </button>
+      </div>
+
+      <button type="button" class="world-cloud-pill world-cloud-pill-center" id="worldCloudPill" aria-label="Выбрать или изменить мир">
+        <span class="world-prefix" id="worldPrefix" style="display: none;">Каждый раз когда я</span>
+        <span class="world-title-text" id="worldTitleText">Пространство 1</span>
+        <span class="shared-world-chip" id="worldSharedBadge" style="display: none;">👥 Общий</span>
+        <span class="world-count-badge" id="worldCountBadge" style="display: none;">0</span>
+        <span class="world-chevron" id="worldChevronIcon" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </span>
+      </button>
+
+      <div class="top-right-slot">
+        <button type="button" class="glass-circle-btn hud-icon-btn" id="openSettingsBtn" aria-label="Настройки">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="tag-filter-strip" id="tagFilterStrip"></div>
+  </header>
+
+  <!-- Плавающий стеклянный док (нижняя панель) -->
+  <nav class="bottom-bar bottom-dock" id="bottomDock" aria-label="Основные действия">
+    <button type="button" class="dock-btn calendar-bottom-btn" id="bottomCalendarBtn" aria-label="Календарь">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+        <line x1="16" y1="2" x2="16" y2="6"></line>
+        <line x1="8" y1="2" x2="8" y2="6"></line>
+        <line x1="3" y1="10" x2="21" y2="10"></line>
+      </svg>
+    </button>
+
+    <button type="button" class="dock-btn atelier-dock-btn" id="openAtelierBtn" aria-label="Ателье">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"></path>
+      </svg>
+    </button>
+
+    <button type="button" class="main-plus-btn dock-plus-btn" id="mainPlusBtn" aria-label="Добавить">
+      <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+      </svg>
+    </button>
+
+    <button type="button" class="dock-btn mode-toggle-circle" id="modeToggleBtn" aria-label="Переключить День и Ночь">
+      <svg id="sunIconSvg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="4.5"></circle>
+        <line x1="12" y1="2.5" x2="12" y2="4.5"></line>
+        <line x1="12" y1="19.5" x2="12" y2="21.5"></line>
+        <line x1="4.9" y1="4.9" x2="6.3" y2="6.3"></line>
+        <line x1="17.7" y1="17.7" x2="19.1" y2="19.1"></line>
+        <line x1="2.5" y1="12" x2="4.5" y2="12"></line>
+        <line x1="19.5" y1="12" x2="21.5" y2="12"></line>
+        <line x1="4.9" y1="19.1" x2="6.3" y2="17.7"></line>
+        <line x1="17.7" y1="6.3" x2="19.1" y2="4.9"></line>
+      </svg>
+      <svg id="moonIconSvg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+    </button>
+
+    <button type="button" class="dock-btn zen-dock-btn" id="zenToggleBtn" aria-label="Дзен-режим">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+        <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+        <line x1="1" y1="1" x2="23" y2="23"></line>
+      </svg>
+    </button>
+  </nav>
+
+  <div class="toast-pill" id="toastPill"></div>
+
+  <!-- Bottom Sheet: Переключатель миров и пространств -->
+  <div class="modal-backdrop sheet" id="worldsSheetModal">
+    <div class="modal-card sheet-card">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header" style="margin-bottom: 12px;">
+        <div class="modal-title" id="worldsSheetTitle">Мои пространства</div>
+        <button type="button" class="close-x" id="closeWorldsSheetModal">&times;</button>
+      </div>
+      <div class="worlds-sheet-list" id="worldsSheetList"></div>
+      <div class="worlds-sheet-actions">
+        <button type="button" class="primary-btn" id="worldsSheetAddBtn">+ Новое пространство</button>
+        <div class="btn-row-2" style="margin-top: 8px;">
+          <button type="button" class="soft-btn" id="renameCurrentSpaceBtn">Переименовать</button>
+          <button type="button" class="soft-btn danger" id="deleteCurrentSpaceBtn">Удалить мир</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Единое меню «Ателье» (Паки + Палитра + Гардероб) -->
+  <div class="modal-backdrop sheet" id="atelierModal">
+    <div class="modal-card sheet-card atelier-card">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header" style="margin-bottom: 10px;">
+        <div class="modal-title" id="atelierModalTitle">Ателье</div>
+        <button type="button" class="close-x" id="closeAtelierModal">&times;</button>
+      </div>
+
+      <div class="settings-tabs atelier-tabs" id="atelierTabs">
+        <button type="button" class="settings-tab-btn active" id="atelierTabPacksBtn" data-atelier-tab="packs">Паки</button>
+        <button type="button" class="settings-tab-btn" id="atelierTabPaletteBtn" data-atelier-tab="palette">Палитра</button>
+        <button type="button" class="settings-tab-btn" id="atelierTabWardrobeBtn" data-atelier-tab="wardrobe">Гардероб</button>
+      </div>
+
+      <!-- Вкладка 1: Паки (только 5 целевых паков) -->
+      <div class="atelier-pane active" id="atelierPacksPane">
+        <div class="shop-test-banner">
+          <span>🧪</span>
+          <span id="atelierTestBannerText">Тестовый режим • Все 5 паков открыты бесплатно</span>
+        </div>
+
+        <div class="shop-packs-stack">
+          <!-- 1. Cyberpunk -->
+          <div class="shop-pack-card cyberpunk-card">
+            <div class="shop-pack-top">
+              <div class="shop-pack-icon" style="background:#0c0717;border-color:#00f0ff;">
+                <span style="font-size:24px;">⚡</span>
+              </div>
+              <div>
+                <div class="shop-pack-title">Cyberpunk • Neon Grid</div>
+                <div class="shop-pack-sub">Неон, глитч-эффекты и кибер-визор</div>
+                <span class="shop-price-pill">Бесплатно в тесте</span>
+              </div>
+            </div>
+            <ul class="shop-perks-list">
+              <li>+2 ауры в гардероб: «Неоновая сетка» ⚡ и «Глитч-контур» 👾</li>
+              <li>Квадратные капсулы, неоновые фоны (4 темы) и кибер-стикеры</li>
+            </ul>
+            <div id="cyberpunkClaimBox">
+              <button type="button" class="primary-btn" id="claimCyberpunkPackBtn">Открыть бесплатно</button>
+            </div>
+            <div class="shop-active-controls" id="cyberpunkActiveBox" style="display:none;">
+              <div class="shop-claimed-badge">Получен ✓</div>
+              <div class="toggle-row" id="cyberpunkActiveToggleRow">
+                <span style="font-size:14px;font-weight:600;">Режим Cyberpunk</span>
+                <div class="toggle-pill on" id="cyberpunkActiveTogglePill"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Royal Black -->
+          <div class="shop-pack-card royal-card">
+            <div class="shop-pack-top">
+              <div class="shop-pack-icon" style="background:#0d0f14;border-color:#eab308;">
+                <span style="font-size:24px;">👑</span>
+              </div>
+              <div>
+                <div class="shop-pack-title">Royal Black</div>
+                <div class="shop-pack-sub">Чёрное золото, мрамор и королевская вспышка</div>
+                <span class="shop-price-pill">Бесплатно в тесте</span>
+              </div>
+            </div>
+            <ul class="shop-perks-list">
+              <li>+2 ауры в гардероб: «Золотая корона» 👑 и «Обсидиановый ореол» 🖤</li>
+              <li>Тёмно-золотые капсулы, 4 премиум-фона и золотая вспышка при нажатии</li>
+            </ul>
+            <div id="royalClaimBox">
+              <button type="button" class="primary-btn" id="claimRoyalPackBtn">Открыть бесплатно</button>
+            </div>
+            <div class="shop-active-controls" id="royalActiveBox" style="display:none;">
+              <div class="shop-claimed-badge">Получен ✓</div>
+              <div class="toggle-row" id="royalActiveToggleRow">
+                <span style="font-size:14px;font-weight:600;">Режим Royal Black</span>
+                <div class="toggle-pill on" id="royalActiveTogglePill"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Карантин (Biohazard) -->
+          <div class="shop-pack-card biohazard-card">
+            <div class="shop-pack-top">
+              <div class="shop-pack-icon" style="background: #181c20; border-color: #84cc16;">
+                <svg width="32" height="32" viewBox="0 0 40 40">
+                  <circle cx="20" cy="20" r="11" fill="#181c20" stroke="#a3e635" stroke-width="1.6"/>
+                  <circle cx="20" cy="15.5" r="4.5" fill="none" stroke="#a3e635" stroke-width="2"/>
+                  <circle cx="16" cy="22.5" r="4.5" fill="none" stroke="#a3e635" stroke-width="2"/>
+                  <circle cx="24" cy="22.5" r="4.5" fill="none" stroke="#a3e635" stroke-width="2"/>
+                </svg>
+              </div>
+              <div>
+                <div class="shop-pack-title">Карантин • Biohazard</div>
+                <div class="shop-pack-sub">Строгий тёмный бункер и радар</div>
+                <span class="shop-price-pill">Бесплатно в тесте</span>
+              </div>
+            </div>
+            <ul class="shop-perks-list">
+              <li>+2 ауры в гардероб: «Токсичные споры» ☣️ и «Контур карантина» ⚠️</li>
+              <li>Строгие капсулы, 2 фона карантина, радар и 12 лабораторных стикеров</li>
+            </ul>
+            <div id="biohazardClaimBox">
+              <button type="button" class="primary-btn" id="claimBiohazardPackBtn">Открыть бесплатно</button>
+            </div>
+            <div class="shop-active-controls" id="biohazardActiveBox" style="display: none;">
+              <div class="shop-claimed-badge">Получен ✓</div>
+              <div class="toggle-row" id="biohazardActiveToggleRow">
+                <span style="font-size: 14px; font-weight: 600;">Режим Карантин</span>
+                <div class="toggle-pill on" id="biohazardActiveTogglePill"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Морской -->
+          <div class="shop-pack-card marine-card">
+            <div class="shop-pack-top">
+              <div class="shop-pack-icon">
+                <span style="font-size:25px;">🌊</span>
+              </div>
+              <div>
+                <div class="shop-pack-title">Морской • Deep Ocean</div>
+                <div class="shop-pack-sub">Волны, маяки, морские жители и брызги</div>
+                <span class="shop-price-pill">Бесплатно в тесте</span>
+              </div>
+            </div>
+            <ul class="shop-perks-list">
+              <li>+2 ауры в гардероб: «Морская пена» 🌊 и «Жемчужное сияние» 🐚</li>
+              <li>Бирюзовый и глубоководный фоны, морские стикеры и брызги при тапе</li>
+            </ul>
+            <div id="marineClaimBox">
+              <button type="button" class="primary-btn" id="claimMarinePackBtn">Открыть бесплатно</button>
+            </div>
+            <div class="shop-active-controls" id="marineActiveBox" style="display:none;">
+              <div class="shop-claimed-badge">Получен ✓</div>
+              <div class="toggle-row" id="marineActiveToggleRow">
+                <span style="font-size:14px;font-weight:600;">Морской режим</span>
+                <div class="toggle-pill on" id="marineActiveTogglePill"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Милые котики -->
+          <div class="shop-pack-card cats-card">
+            <div class="shop-pack-top">
+              <div class="shop-pack-icon">
+                <span style="font-size:25px;">🐱</span>
+              </div>
+              <div>
+                <div class="shop-pack-title">Милые котики</div>
+                <div class="shop-pack-sub">Кошачьи ушки, лапки и мурчание</div>
+                <span class="shop-price-pill">Бесплатно в тесте</span>
+              </div>
+            </div>
+            <ul class="shop-perks-list">
+              <li>+2 ауры в гардероб: «Клубок с бантиком» 🧶 и «Кошачий нимб» 🐾</li>
+              <li>Ушки на мыслях, нежные фоны и кошачьи стикеры</li>
+            </ul>
+            <div id="catsClaimBox">
+              <button type="button" class="primary-btn" id="claimCatsPackBtn">Открыть бесплатно</button>
+            </div>
+            <div class="shop-active-controls" id="catsActiveBox" style="display:none;">
+              <div class="shop-claimed-badge">Получен ✓</div>
+              <div class="toggle-row" id="catsActiveToggleRow">
+                <span style="font-size:14px;font-weight:600;">Режим Котиков</span>
+                <div class="toggle-pill on" id="catsActiveTogglePill"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Вкладка 2: Палитра (темы фона) -->
+      <div class="atelier-pane" id="atelierPalettePane" style="display: none;">
+        <div class="setting-group" style="margin-bottom: 12px;">
+          <div class="toggle-row" id="perWorldThemeRow">
+            <span style="font-size: 13.5px; font-weight: 600;" id="perWorldThemeLabel">Стиль на каждый мир отдельно</span>
+            <div class="toggle-pill on" id="perWorldThemePill"></div>
+          </div>
+        </div>
+        <span class="field-label" id="themeSectionLabel">Фон и стиль тумана</span>
+        <div class="theme-selector" id="themeSelector"></div>
+      </div>
+
+      <!-- Вкладка 3: Гардероб (подарки и ауры) -->
+      <div class="atelier-pane" id="atelierWardrobePane" style="display: none;">
+        <div class="wardrobe-equip-banner" id="wardrobeEquipBanner" style="display: none;">
+          <span>✨</span>
+          <span id="wardrobeEquipBannerText">Выберите ауру для надевания</span>
+        </div>
+
+        <div class="wardrobe-grid" id="wardrobeGrid"></div>
+
+        <button type="button" class="primary-btn" id="saveWardrobeBtn" style="display: none; margin-top: 10px;">Надеть эффект</button>
+
+        <div class="wardrobe-gifts-footer" id="wardrobeGiftsFooter">
+          <div class="shop-pack-card gifts-card" style="padding: 12px 14px; margin-top: 12px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+              <div>
+                <div style="font-size:13.5px;font-weight:800;">🎁 Подарки и редкие ауры</div>
+                <div style="font-size:11.5px;color:var(--text-muted);">Выпадают на экране раз в 30 мин</div>
+              </div>
+            </div>
+            <div id="giftsClaimBox">
+              <button type="button" class="primary-btn" id="claimGiftsPackBtn" style="padding:10px;">Открыть расширенный пул</button>
+            </div>
+            <div class="shop-active-controls" id="giftsActiveBox" style="display: none; margin-top: 4px;">
+              <div class="toggle-row" id="giftsActiveToggleRow">
+                <span style="font-size: 13.5px; font-weight: 600;">Расширенный пул подарков</span>
+                <div class="toggle-pill on" id="giftsActiveTogglePill"></div>
+              </div>
+            </div>
+            <button type="button" class="soft-btn" id="testDropGiftNowBtn" style="margin-top: 8px;">🎁 Вызвать подарок сейчас (Тест)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Настройки (3 логичных блока: Сенсорика, Профиль и Облако, Данные и Справка) -->
+  <div class="modal-backdrop sheet" id="settingsModal">
+    <div class="modal-card sheet-card">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header" style="margin-bottom: 12px;">
+        <div class="modal-title" id="settingsModalTitle">Настройки</div>
+        <button type="button" class="close-x" id="closeSettingsModal">&times;</button>
+      </div>
+
+      <div id="settingsPane">
+        <!-- Блок 1: Сенсорика -->
+        <div class="settings-section-card">
+          <div class="settings-section-title" id="settingsSensoryTitle">Сенсорика</div>
+          <div class="toggle-row" id="soundToggleRow" style="margin-bottom: 12px;">
+            <span style="font-size: 14px; font-weight: 600;" id="soundLabel">Звуки АСМР</span>
+            <div class="toggle-pill on" id="soundTogglePill"></div>
+          </div>
+          <span class="field-label" id="langSectionLabel" style="margin-bottom: 6px;">Язык / Language</span>
+          <div class="lang-switch-row">
+            <button type="button" class="lang-pill-btn active" id="langRuBtn">🇷🇺 Русский</button>
+            <button type="button" class="lang-pill-btn" id="langEnBtn">🇬🇧 English</button>
+          </div>
+        </div>
+
+        <!-- Блок 2: Профиль и Облако -->
+        <div class="settings-section-card">
+          <div class="settings-section-title" id="settingsProfileTitle">Профиль и облако</div>
+          <div style="display:flex;gap:7px;margin-bottom:10px;">
+            <input type="text" class="text-input" id="settingsNickInput" maxlength="24" placeholder="Ваш ник" style="margin-bottom:0;padding:8px 11px;font-size:14px;" />
+            <button type="button" class="soft-btn" id="settingsSaveNickBtn" style="width:auto;padding:8px 12px;font-size:12.5px;flex-shrink:0;">Сохранить</button>
+          </div>
+
+          <button type="button" class="soft-btn settings-sync-btn" id="settingsCloudSyncBtn" style="margin-bottom: 12px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <polyline points="1 20 1 14 7 14"></polyline>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+            </svg>
+            <span id="settingsCloudSyncLabel">Синхронизировать с облаком</span>
+          </button>
+
+          <span class="field-label" style="margin-bottom: 6px;">PIN-код и восстановление доступа</span>
+          <div style="display:grid;grid-template-columns:1fr auto;gap:7px;margin-bottom:8px;">
+            <input type="password" inputmode="numeric" maxlength="8" class="text-input" id="settingsNewPinInput" placeholder="Новый PIN-код" style="margin-bottom:0;padding:8px 11px;font-size:14px;" />
+            <button type="button" class="soft-btn" id="settingsSavePinBtn" style="width:auto;padding:8px 12px;font-size:12px;">Сменить PIN</button>
+          </div>
+          <div style="display:grid;grid-template-columns:1.1fr 0.75fr auto;gap:6px;align-items:center;">
+            <input type="text" class="text-input" id="settingsRestoreNickInput" maxlength="24" placeholder="Ник" style="margin-bottom:0;padding:7px 9px;font-size:13px;" />
+            <input type="password" inputmode="numeric" maxlength="8" class="text-input" id="settingsRestorePinInput" placeholder="PIN" style="margin-bottom:0;padding:7px 9px;font-size:13px;" />
+            <button type="button" class="soft-btn" id="settingsRestoreAccessBtn" style="width:auto;padding:7px 10px;font-size:11.5px;">Восстановить</button>
+          </div>
+        </div>
+
+        <!-- Блок 3: Данные и Справка -->
+        <div class="settings-section-card" style="margin-bottom: 0;">
+          <div class="settings-section-title" id="settingsDataTitle">Данные и справка</div>
+
+          <div id="newDaySection" style="display: none; margin-bottom: 10px;">
+            <button type="button" class="new-day-btn" id="newDayBtn">
+              <span>✦</span>
+              <span id="newDayBtnLabel">Начать новый день</span>
+            </button>
+            <div class="btn-row-2" id="newDayConfirmRow" style="display: none; margin-top: 8px;">
+              <button type="button" class="soft-btn" id="newDayCurrentBtn">В этом мире</button>
+              <button type="button" class="soft-btn danger" id="newDayAllBtn">Во всех мирах</button>
+            </div>
+          </div>
+
+          <button type="button" class="soft-btn" id="copyAllNotesBtn" style="margin-bottom: 8px;">📋 Копировать все мысли и шалости</button>
+          <div class="btn-row-2" style="margin-top: 0;">
+            <button type="button" class="soft-btn" id="settingsOpenHelpBtn">❓ Подсказка</button>
+            <button type="button" class="soft-btn" id="settingsOpenPatchLogBtn">📋 Патч-лог</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Создание / редактирование мысли в 3 шага (День) -->
+  <div class="modal-backdrop sheet" id="thoughtFormModal">
+    <div class="modal-card sheet-card">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 9px;">
+          <div class="modal-title" id="thoughtFormHeading">Шаг 1/3 • Название</div>
+          <div class="wizard-step-dots" id="wizardStepDots">
+            <span class="wizard-dot active" data-step-dot="1"></span>
+            <span class="wizard-dot" data-step-dot="2"></span>
+            <span class="wizard-dot" data-step-dot="3"></span>
+          </div>
+          <button type="button" class="wardrobe-circle-btn" id="openThoughtWardrobeBtn" aria-label="Гардероб">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 6a2 2 0 1 0-2-2"></path>
+              <path d="M12 6v2l8.5 5.5a1.5 1.5 0 0 1-.8 2.7H4.3a1.5 1.5 0 0 1-.8-2.7L12 8"></path>
+            </svg>
+          </button>
+        </div>
+        <button type="button" class="close-x" id="closeThoughtFormModal">&times;</button>
+      </div>
+
+      <div class="wizard-step-pane active" id="wizardStep1">
+        <label class="field-label" for="thoughtTitleInput">Назови мысль</label>
+        <input type="text" class="text-input" id="thoughtTitleInput" maxlength="48" placeholder="О чём эта мысль?" />
+        <div class="reminder-block" id="thoughtReminderBlock">
+          <div class="reminder-head">
+            <button type="button" class="clock-toggle-btn" id="toggleThoughtClockBtn" aria-label="Время и дата исполнения">⏰ Часики напоминания</button>
+            <span class="reminder-summary" id="thoughtReminderSummary">Не задано</span>
+          </div>
+          <div class="reminder-fields" id="thoughtReminderFields" style="display:none;">
+            <input type="date" class="text-input compact-dt" id="thoughtRemindDate" />
+            <input type="time" class="text-input compact-dt" id="thoughtRemindTime" />
+          </div>
+        </div>
+
+        <div class="tag-picker-block" id="thoughtTagBlock">
+          <div style="font-size:12px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.04em;">💡 Тег с лампочкой</div>
+          <div class="tag-chips-row" id="thoughtTagChips"></div>
+        </div>
+        <button type="button" class="primary-btn" id="wizardStep1NextBtn">Ок</button>
+      </div>
+
+      <div class="wizard-step-pane" id="wizardStep2">
+        <label class="field-label" for="thoughtNoteInput">Введи описание (можно пропустить)</label>
+        <textarea class="textarea-input" id="thoughtNoteInput" placeholder="Запишите детали, если хочется..."></textarea>
+        <div class="btn-row-2" style="margin-top:0;">
+          <button type="button" class="soft-btn" id="wizardStep2SkipBtn">Пропустить</button>
+          <button type="button" class="primary-btn" id="wizardStep2NextBtn">Ок</button>
+        </div>
+      </div>
+
+      <div class="wizard-step-pane" id="wizardStep3">
+        <label class="field-label">Подбери подходящий смайлик</label>
+        <div class="cat-tabs" id="dayCatTabs"></div>
+        <div class="sticker-grid" id="dayStickerGrid"></div>
+
+        <label class="field-label" for="customEmojiInput">Или свой смайлик с клавиатуры</label>
+        <input type="text" class="text-input" id="customEmojiInput" maxlength="4" placeholder="Например: 🌱 или 🌸" />
+
+        <div class="btn-row-2" style="margin-top:0;margin-bottom:8px;">
+          <button type="button" class="soft-btn" id="wizardStep3BackBtn">← Назад</button>
+          <button type="button" class="soft-btn" id="wizardStep3ToDescBtn">Описание</button>
+        </div>
+        <button type="button" class="primary-btn" id="saveThoughtBtn">Отпустить в туман</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Карточка просмотра мысли (День) -->
+  <div class="modal-backdrop sheet" id="thoughtViewModal">
+    <div class="modal-card sheet-card">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <div class="modal-title">Мысль в тумане</div>
+          <button type="button" class="share-circle-btn lg-share-btn" id="copyThoughtBtn" aria-label="Копировать мысль">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </button>
+          <button type="button" class="share-circle-btn lg-share-btn" id="shareThoughtBtn" aria-label="Поделиться">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+        <button type="button" class="close-x" id="closeThoughtViewModal">&times;</button>
+      </div>
+      <div class="view-hero">
+        <div class="view-icon-circle" id="viewThoughtIcon"></div>
+        <div class="modal-title" id="viewThoughtTitle">Без названия</div>
+        <div class="view-age-badge" id="viewThoughtAge" style="display: none;"></div>
+        <div class="view-note-box" id="viewThoughtNote" style="display: none;"></div>
+      </div>
+      <button type="button" class="primary-btn" id="acceptParcelThoughtBtn" style="display: none; margin-top: 12px;">✨ Поселить мысль у себя (раскрыть)</button>
+      <div class="btn-row-2" id="thoughtNormalActionsRow" style="margin-top: 14px;">
+        <button type="button" class="primary-btn" id="enterWorldBtn" style="padding: 11px 8px; font-size: 13.5px;">Войти в мир</button>
+        <button type="button" class="soft-btn" id="openThoughtRelationBtn">Связи мыслей</button>
+        <button type="button" class="soft-btn" id="editThoughtBtn">Изменить</button>
+        <button type="button" class="soft-btn danger" id="dissolveThoughtBtn">Развеять</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Создание / переименование ночного мира привычки -->
+  <div class="modal-backdrop sheet" id="nightWorldModal">
+    <div class="modal-card sheet-card">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <div class="modal-title" id="nightWorldModalTitle">Новый мир привычки</div>
+        <button type="button" class="close-x" id="closeNightWorldModal">&times;</button>
+      </div>
+      <label class="field-label" for="nightHabitInput">Каждый раз когда я…</label>
+      <input type="text" class="text-input" id="nightHabitInput" maxlength="46" placeholder="тревожусь / трачу лишнее..." />
+      <div class="chips-wrap" id="nightHabitChips"></div>
+      <div class="reminder-block" id="habitTriggerBlock">
+        <div class="reminder-head">
+          <button type="button" class="clock-toggle-btn" id="toggleHabitClockBtn" aria-label="Таймер события и пропуска">⏰ Таймер пропуска</button>
+          <span class="reminder-summary" id="habitTriggerSummary">Выкл</span>
+        </div>
+        <div class="reminder-fields" id="habitTriggerFields" style="display:none;">
+          <input type="time" class="text-input compact-dt" id="habitTriggerTime" value="11:30" />
+          <select class="text-input compact-dt" id="habitTriggerRepeat">
+            <option value="daily">Каждый день</option>
+            <option value="once">Один раз</option>
+          </select>
+        </div>
+      </div>
+      <button type="button" class="primary-btn" id="saveNightWorldBtn">Сохранить мир</button>
+    </div>
+  </div>
+
+  <!-- Карточка просмотра шалости (Ночь) -->
+  <div class="modal-backdrop sheet" id="impViewModal">
+    <div class="modal-card sheet-card">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <div class="modal-title">Шалость в тумане</div>
+          <button type="button" class="share-circle-btn lg-share-btn" id="shareImpBtn" aria-label="Поделиться">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+        <button type="button" class="close-x" id="closeImpViewModal">&times;</button>
+      </div>
+      <div class="view-hero">
+        <div class="view-icon-circle" id="viewImpIcon"></div>
+        <div style="font-size: 14px; font-weight: 700; color: var(--text-muted);" id="viewImpTime">Появилась в 12:00</div>
+      </div>
+      <button type="button" class="primary-btn" id="acceptParcelImpBtn" style="display: none; margin-top: 12px;">✨ Поселить шалость у себя</button>
+      <div id="impNormalActionsRow" style="display: flex; align-items: center; gap: 10px; margin-top: 12px;">
+        <button type="button" class="wardrobe-circle-btn" id="openImpWardrobeBtn" aria-label="Гардероб">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 6a2 2 0 1 0-2-2"></path>
+            <path d="M12 6v2l8.5 5.5a1.5 1.5 0 0 1-.8 2.7H4.3a1.5 1.5 0 0 1-.8-2.7L12 8"></path>
+          </svg>
+        </button>
+        <button type="button" class="soft-btn danger" id="dissolveImpBtn" style="flex: 1;">Развеять</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Переименование дневного мира -->
+  <div class="modal-backdrop sheet" id="renameDayModal">
+    <div class="modal-card sheet-card">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <div class="modal-title">Название мира</div>
+        <button type="button" class="close-x" id="closeRenameDayModal">&times;</button>
+      </div>
+      <label class="field-label" for="renameDayInput">Введите название</label>
+      <input type="text" class="text-input" id="renameDayInput" maxlength="44" />
+      <button type="button" class="primary-btn" id="saveRenameDayBtn">Сохранить</button>
+    </div>
+  </div>
+
+  <!-- Окно недельного календаря -->
+  <div class="modal-backdrop sheet" id="calendarModal">
+    <div class="modal-card sheet-card">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <div class="modal-title">Календарь недели</div>
+        <button type="button" class="close-x" id="closeCalendarModal">&times;</button>
+      </div>
+      <div class="week-strip" id="weekStrip"></div>
+      <div class="cal-summary-bar">
+        <span id="calDayLabel">Сегодня</span>
+        <span id="calWeekTotal">За неделю: 0</span>
+      </div>
+      <div id="calWorldsContainer"></div>
+    </div>
+  </div>
+
+  <!-- Онбординг текущего режима -->
+  <div class="modal-backdrop" id="onboardModal">
+    <div class="modal-card onboard-card">
+      <div class="onboard-visual" id="onboardVisual"></div>
+      <div class="onboard-badge" id="onboardBadge">День • Мысли</div>
+      <div class="onboard-title" id="onboardTitle">Всё просто в Дневном мире</div>
+      <div class="onboard-desc" id="onboardDesc"></div>
+      <div id="onboardIdentityBox" style="text-align:left;margin-bottom:14px;padding:12px;border-radius:16px;background:var(--chip-bg);border:1px solid var(--input-border);">
+        <label class="field-label" for="onboardNickInput" style="margin-bottom:4px;">Как к тебе обращаться (Ник)</label>
+        <input type="text" class="text-input" id="onboardNickInput" maxlength="24" placeholder="Например: Владир" style="margin-bottom:10px;padding:9px 12px;font-size:14.5px;" />
+        <label class="field-label" for="onboardPinInput" style="margin-bottom:4px;">Придумай PIN-код для восстановления</label>
+        <input type="password" inputmode="numeric" maxlength="8" class="text-input" id="onboardPinInput" placeholder="Например: 1234" style="margin-bottom:0;padding:9px 12px;font-size:14.5px;" />
+      </div>
+      <button type="button" class="primary-btn" id="onboardNextBtn">Понятно</button>
+      <button type="button" class="soft-btn" id="openPatchLogBtn" style="margin-top: 8px;">📋 Патч-лог (Что нового)</button>
+    </div>
+  </div>
+
+  <!-- Отдельное окно Патч-лога -->
+  <div class="modal-backdrop sheet" id="patchLogModal">
+    <div class="modal-card sheet-card">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <div class="modal-title" id="patchLogModalTitle">Патч-лог обновлений</div>
+        <button type="button" class="close-x" id="closePatchLogModal">&times;</button>
+      </div>
+      <div class="hints-list" id="patchLogList"></div>
+    </div>
+  </div>
+
+  <!-- Модальное окно: Друзья, Входящие и Общие пространства (Online Sync Layer) -->
+  <div class="modal-backdrop sheet" id="friendsModal">
+    <div class="modal-card sheet-card">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header" style="margin-bottom: 10px;">
+        <div class="modal-title" id="friendsModalTitle">Друзья и онлайн</div>
+        <button type="button" class="close-x" id="closeFriendsModal">&times;</button>
+      </div>
+
+      <div class="settings-tabs" id="friendsTabs">
+        <button type="button" class="settings-tab-btn active" id="tabFriendsListBtn">Друзья</button>
+        <button type="button" class="settings-tab-btn" id="tabInboxBtn">Входящие</button>
+        <button type="button" class="settings-tab-btn" id="tabSharedSpacesBtn">Общие миры</button>
+      </div>
+
+      <!-- Вкладка: Друзья -->
+      <div id="friendsListPane">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+          <span class="cloud-status-pill live" id="cloudSyncBadge">☁️ Supabase Online</span>
+          <button type="button" class="soft-btn" id="forceCloudPullBtn" style="width:auto;padding:5px 10px;font-size:11.5px;">↻ Синхронизировать</button>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; border-radius: 14px; background: var(--chip-bg); margin-bottom: 12px; font-size: 12.5px;">
+          <span style="color: var(--text-muted);" id="myFriendCodeLabel">Ваш ID для друзей:</span>
+          <strong id="myFriendCodeValue" style="letter-spacing: 0.05em; color: var(--accent-color); user-select: text;">MIST-8492</strong>
+        </div>
+
+        <label class="field-label" id="addFriendLabel">Добавить друга по ID или нику</label>
+        <div style="display: flex; gap: 7px; margin-bottom: 14px;">
+          <input type="text" class="text-input" id="addFriendInput" style="margin-bottom: 0;" placeholder="Например: @anna или MIST-1024" />
+          <button type="button" class="primary-btn" id="confirmAddFriendBtn" style="width: auto; padding: 0 16px; flex-shrink: 0;">+</button>
+        </div>
+
+        <div id="friendsContainer"></div>
+      </div>
+
+      <!-- Вкладка: Входящие мысли и шалости -->
+      <div id="inboxPane" style="display: none;">
+        <div id="inboxContainer"></div>
+      </div>
+
+      <!-- Вкладка: Общие пространства -->
+      <div id="sharedSpacesPane" style="display: none;">
+        <label class="field-label" id="createSharedLabel">Создать общее пространство</label>
+        <input type="text" class="text-input" id="sharedSpaceNameInput" maxlength="36" placeholder="Название (например: Идеи на выходные)" style="margin-bottom: 8px;" />
+        <div style="display: flex; gap: 7px; margin-bottom: 14px;">
+          <select id="sharedFriendSelect" class="text-input" style="margin-bottom: 0; padding: 10px;"></select>
+          <button type="button" class="primary-btn" id="createSharedSpaceBtn" style="width: auto; padding: 0 14px; flex-shrink: 0;">Создать</button>
+        </div>
+        <div id="sharedSpacesContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно отправки мысли / шалости другу (самолётик) -->
+  <div class="modal-backdrop sheet" id="sendToFriendModal">
+    <div class="modal-card sheet-card">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <div class="modal-title" id="sendToFriendTitle">Отправить другу</div>
+        <button type="button" class="close-x" id="closeSendToFriendModal">&times;</button>
+      </div>
+      <div id="sendPreviewBox" style="padding: 10px 12px; border-radius: 14px; background: var(--chip-bg); font-size: 13.5px; margin-bottom: 12px;"></div>
+      <div id="sendFriendsList"></div>
+      <button type="button" class="soft-btn" id="systemShareFallbackBtn" style="margin-top: 6px;">📤 Поделиться через мессенджер / ссылку</button>
+    </div>
+  </div>
+
+  <!-- Меню взаимодействия мыслей: связанные и противоположные -->
+  <div class="modal-backdrop sheet" id="thoughtRelationModal">
+    <div class="modal-card sheet-card">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <div class="modal-title" id="thoughtRelationTitle">Связи мысли</div>
+        <button type="button" class="close-x" id="closeThoughtRelationModal">&times;</button>
+      </div>
+      <div id="relationSourceInfo" style="padding:9px 12px;border-radius:14px;background:var(--chip-bg);font-size:13px;font-weight:700;margin-bottom:12px;"></div>
+      <div id="thoughtRelationList"></div>
+    </div>
+  </div>
+
+  <!-- Проверка пропущенных событий при входе в Ночь -->
+  <div class="modal-backdrop sheet" id="missedEventsModal">
+    <div class="modal-card sheet-card">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <div class="modal-title" id="missedEventsTitle">Проверка событий за день</div>
+        <button type="button" class="close-x" id="closeMissedEventsModal">&times;</button>
+      </div>
+      <div id="missedEventsList" style="display:flex;flex-direction:column;gap:10px;"></div>
+    </div>
+  </div>
+
+  <script src="stickers.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
